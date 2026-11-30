@@ -5,6 +5,7 @@ Shared rules for all the owner's Garmin apps are in `../CLAUDE.md`, which Claude
 A minimal analog Garmin Connect IQ watch face, written in Monkey C. It runs on about 100 colour watches from 2019 onward (`manifest.xml`, minApiLevel 1.2.0).
 
 ## Two editions: Lite and Pro (2026-11-30)
+- From 2026-12-01 every new feature goes into Pro only, marked `(:pro)` or in `*-pro/` folders. Lite gets bug fixes only, when needed (owner). Don't ask which edition a feature is for.
 - Minimalism Face (Lite, free) and Minimalism Face Pro (paid, KiezelPay) come from this one tree. They are separate Connect IQ Store entries with their own app ids: `manifest.xml` (Lite, never change its id) and `manifest-pro.xml` (Pro). Both list the same watches: change the product list in both.
 - Jungles: `monkey.jungle` (Lite) or `pro.jungle` (Pro), always built together with `common.jungle`, which holds the shared watch lines: `-f "monkey.jungle;common.jungle"` or `-f "pro.jungle;common.jungle"`. monkeyc refuses to set `project.manifest` twice, so the shared lines can't simply live in `monkey.jungle` with Pro overriding it. `.vscode/settings.json` points the Monkey C extension at Lite's pair.
 - Both compile `source/`; Pro also `source-pro/` (KiezelPay, to come) and `resources-pro/` (after `resources/`: the app name and Pro's settings). In shared code, mark Pro-only code `(:pro)` and Lite-only code `(:lite)`: each edition excludes the other's annotation.
