@@ -68,9 +68,9 @@ Screenshots in `screenshots/`, from the fēnix 8 AMOLED 47mm simulator (454 x 45
 | Store icon | `icon.png` (edit `icon.svg`, then re-export) | 500 x 500, sRGB, no black or transparent background |
 | Cover image | `cover.png`, 500 x 500, 108 KB (`cover.gif` if the PNG is refused) | 500 x 500, 300 KB |
 | Screenshots | the six above, 1 to 10 KB each | 150 KB each |
-| Hero image | `hero.png`, 1440 x 720, from `hero.html` | not on the submission page as of 2026-10-24; check the upload form |
+| Hero image | `hero.png`, 1440 x 720, 373 KB, from `hero.html` | Hero Image (optional): exactly 1440 x 720, JPG, GIF or PNG, at most 2048 KB (form, 2026-11-30) |
 
 `tools/store-screenshots/hero.sh` renders `hero.png` and `square.png` (1000 x 1000, from `square.html`) and makes
-the cover from the square. Never upload `hero.png` or `square.png` to the store: both are over its limits.
+the cover from the square. `square.png` (288 KB) is only the cover's source; it isn't uploaded.
 
 The older captures in `screenshots/` (2026-10-24 to 2026-10-31) stay out of git; the six above are in it.
