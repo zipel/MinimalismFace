@@ -63,7 +63,7 @@ module Settings {
 
     (:pro)
     function loadPro() as Void {
-        minuteMarks = readSwitch("MinuteMarks", false);
+        minuteMarks = readSwitch("MinuteMarks", true);
         flashlight = readSwitch("Flashlight", true);
     }
 

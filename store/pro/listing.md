@@ -14,7 +14,7 @@ Minimalism Face Pro
 
 Pro's features so far (2026-11-30), on top of everything in Lite:
 - Flashlight (on by default): the hour and minute hands light the dial like two narrow beams, 3 minutes either side of where each points; the rest of the dial stays dark.
-- Minute marks (off by default): small marks for the minutes between the hour marks.
+- Minute marks (on by default): small marks for the minutes between the hour marks.
 
 ## What's new
 
