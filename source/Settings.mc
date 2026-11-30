@@ -3,7 +3,7 @@ import Toybox.Lang;
 
 // The face's settings: which data field each of the four places around the centre shows, what the
 // dial shows, whether the seconds hand shows, and, on AMOLED watches, whether it sweeps
-// instead of ticking. Pro adds minute marks. They are stored as properties, so the settings menu on the watch and the
+// instead of ticking. Pro adds minute marks and the flashlight beams. They are stored as properties, so the settings menu on the watch and the
 // Connect IQ app on the phone (resources/settings and resources-amoled) change the same values.
 module Settings {
 
@@ -39,8 +39,10 @@ module Settings {
     var dial as Dial = DIAL_OUTLINE_AND_MARKS;
     var secondsHand as Boolean = true;
     var smoothSeconds as Boolean = false;
-    // Pro only (resources-pro), so always off in Lite: small marks for the minutes between the hour marks
+    // Pro only (resources-pro), so always off in Lite: small marks for the minutes between the hour
+    // marks, and the flashlight beams, which show the dial only where the hour and minute hands point
     var minuteMarks as Boolean = false;
+    var flashlight as Boolean = false;
 
     // Reads the settings from storage
     function load() as Void {
@@ -62,6 +64,7 @@ module Settings {
     (:pro)
     function loadPro() as Void {
         minuteMarks = readSwitch("MinuteMarks", false);
+        flashlight = readSwitch("Flashlight", true);
     }
 
     (:lite)
@@ -109,6 +112,11 @@ module Settings {
     function setMinuteMarks(on as Boolean) as Void {
         minuteMarks = on;
         writeChoice("MinuteMarks", on);
+    }
+
+    function setFlashlight(on as Boolean) as Void {
+        flashlight = on;
+        writeChoice("Flashlight", on);
     }
 
     // Starts using the chosen data fields, without duplicates. Saves any that differ from the stored

@@ -1,4 +1,5 @@
-<!-- Pro only. MinuteMarks: small marks for the minutes between the hour marks (Settings in source/Settings.mc) -->
+<!-- Pro only. MinuteMarks: small marks for the minutes between the hour marks. Flashlight: the dial shows only where the hour and minute hands point, 3 minutes either side (Settings in source/Settings.mc) -->
 <properties>
     <property id="MinuteMarks" type="boolean">false</property>
+    <property id="Flashlight" type="boolean">true</property>
 </properties>

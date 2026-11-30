@@ -2,4 +2,5 @@
     <!-- Pro only: AppName overrides resources/strings/strings.xml -->
     <string id="AppName">Minimalism Face Pro</string>
     <string id="MinuteMarksTitle">Minute marks</string>
+    <string id="FlashlightTitle">Flashlight</string>
 </strings>

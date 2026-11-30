@@ -110,7 +110,8 @@ class MinimalismFaceView extends WatchUi.WatchFace {
         }
 
         drawDial(dc, cx, cy, radius);
-        drawMinuteMarks(dc, cx, cy, radius);
+        drawMinuteMarks(dc, cx, cy, radius, hourAngleDeg, minuteAngleDeg);
+        hideOutsideBeams(dc, cx, cy, hourAngleDeg, minuteAngleDeg);
         drawFields(dc, cx, cy, radius);
 
         // Hour and minute hands, unless the watch's mechanical hands already show them
@@ -270,9 +271,9 @@ class MinimalismFaceView extends WatchUi.WatchFace {
     }
 
     // Pro: small marks for the minutes between the hour marks, if the Minute marks setting is on. A
-    // mark that would touch a number is left out.
+    // mark that would touch a number is left out. With the flashlight on, only marks in a beam are drawn.
     (:pro)
-    private function drawMinuteMarks(dc as Dc, cx as Number, cy as Number, radius as Number) as Void {
+    private function drawMinuteMarks(dc as Dc, cx as Number, cy as Number, radius as Number, hourAngleDeg as Numeric, minuteAngleDeg as Numeric) as Void {
         var dial = Settings.dial;
         if (!Settings.minuteMarks || dial == Settings.DIAL_NONE) {
             return;
@@ -283,16 +284,19 @@ class MinimalismFaceView extends WatchUi.WatchFace {
             _minuteMarks = lines;
             _minuteMarksDial = dial;
         }
+        var beams = Settings.flashlight;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
         for (var i = 0; i < lines.size(); i += 1) {
             var line = lines[i];
-            dc.drawLine(line[0], line[1], line[2], line[3]);
+            if (!beams || inBeam(line[4], hourAngleDeg) || inBeam(line[4], minuteAngleDeg)) {
+                dc.drawLine(line[0], line[1], line[2], line[3]);
+            }
         }
     }
 
     (:lite)
-    private function drawMinuteMarks(dc as Dc, cx as Number, cy as Number, radius as Number) as Void {
+    private function drawMinuteMarks(dc as Dc, cx as Number, cy as Number, radius as Number, hourAngleDeg as Numeric, minuteAngleDeg as Numeric) as Void {
     }
 
     // Pro: the minute marks' lines, ending where the hour marks end and half their length, or at least 4 px
@@ -353,6 +357,71 @@ class MinimalismFaceView extends WatchUi.WatchFace {
             }
         }
         return false;
+    }
+
+    // Pro: the flashlight. The hour and minute hands each light the dial 3 minutes either side of
+    // where they point (18 degrees, plus 1 so a mark 3 minutes away shows whole), and the rest of the
+    // dial is painted over in black. The seconds hand lights nothing. This runs after the dial is drawn
+    // and before the data fields and hands, so it covers only the dial.
+    (:pro) private const BEAM_HALF_DEG = 19;
+
+    (:pro)
+    private function hideOutsideBeams(dc as Dc, cx as Number, cy as Number, hourAngleDeg as Numeric, minuteAngleDeg as Numeric) as Void {
+        if (!Settings.flashlight || Settings.dial == Settings.DIAL_NONE) {
+            return;
+        }
+        var b = BEAM_HALF_DEG;
+        // Clock angles, clockwise from 12: the hour beam's, and the minute beam's from it, 0 to 360
+        var a = 90 - hourAngleDeg;
+        var d = (hourAngleDeg - minuteAngleDeg).toFloat();
+        d = d - 360 * Math.floor(d / 360.0);
+
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        if (d < 2 * b) {
+            // The minute beam overlaps the hour beam just clockwise of it: one dark sector
+            fillSector(dc, cx, cy, a + d + b, a + 360 - b);
+        } else if (d > 360 - 2 * b) {
+            // ... or just anticlockwise of it
+            fillSector(dc, cx, cy, a + b, a + d - b);
+        } else {
+            fillSector(dc, cx, cy, a + b, a + d - b);
+            fillSector(dc, cx, cy, a + d + b, a + 360 - b);
+        }
+    }
+
+    (:lite)
+    private function hideOutsideBeams(dc as Dc, cx as Number, cy as Number, hourAngleDeg as Numeric, minuteAngleDeg as Numeric) as Void {
+    }
+
+    // Pro: true if a minute's place on the dial is in the beam of the hand at angleDeg (90 is 12
+    // o'clock, decreasing clockwise)
+    (:pro)
+    private function inBeam(minute as Number, angleDeg as Numeric) as Boolean {
+        var d = (90 - minute * 6 - angleDeg).toFloat();
+        d = d - 360 * Math.floor(d / 360.0 + 0.5);
+        return d.abs() <= BEAM_HALF_DEG + 1;
+    }
+
+    // Pro: fills the sector of the screen from clock angle `from` clockwise to `to` (degrees clockwise
+    // from 12), out past the screen's corners. One polygon from the centre, with a point at least
+    // every 45 degrees so its straight edges stay outside the screen.
+    (:pro)
+    private function fillSector(dc as Dc, cx as Number, cy as Number, from as Numeric, to as Numeric) as Void {
+        var span = to - from;
+        if (span <= 0) {
+            return;
+        }
+        var pieces = (span / 45.0).toNumber() + 1;
+        var step = span / pieces.toFloat();
+        // Half the screen's diagonal, over cos(22.5 degrees), plus a little
+        var far = Math.sqrt(cx * cx + cy * cy) * 1.0824 + 4;
+        var points = new [pieces + 2] as Array<Graphics.Point2D>;
+        points[0] = [cx, cy];
+        for (var i = 0; i <= pieces; i += 1) {
+            var rad = (from + step * i) * Math.PI / 180.0;
+            points[i + 1] = [cx + far * Math.sin(rad), cy - far * Math.cos(rad)];
+        }
+        dc.fillPolygon(points);
     }
 
     // Draws every hour's number, or every third one (3, 6, 9 and 12), with its outer edge as far out as
