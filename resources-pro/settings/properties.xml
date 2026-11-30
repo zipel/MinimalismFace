@@ -1,0 +1,4 @@
+<!-- Pro only. MinuteMarks: small marks for the minutes between the hour marks (Settings in source/Settings.mc) -->
+<properties>
+    <property id="MinuteMarks" type="boolean">false</property>
+</properties>

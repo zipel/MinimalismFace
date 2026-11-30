@@ -5,7 +5,7 @@ Overview
 - Settings, on the watch or in the Connect IQ app on the phone, pick which data field shows at the top, right, bottom and left of the centre, each in one place at a time or not at all, choose what the dial shows (its outline and hour marks, only the marks, the marks with the numbers 12, 3, 6 and 9 replacing four of them, all twelve numbers, or nothing), turn off the seconds hand, and, on AMOLED watches, make it sweep smoothly instead of ticking. Watches with Connect IQ older than 3.2 (the Approach S62, the vívoactive 3 models and the vívolife) only have them in the app.
 
 Two editions
-- The face comes in two editions from this one codebase, each its own Connect IQ Store entry with its own app id: Minimalism Face (Lite, free, `manifest.xml`) and Minimalism Face Pro (paid through KiezelPay, `manifest-pro.xml`, the same watches). Pro adds a feature of its own (not written yet, 2026-11-30).
+- The face comes in two editions from this one codebase, each its own Connect IQ Store entry with its own app id: Minimalism Face (Lite, free, `manifest.xml`) and Minimalism Face Pro (paid through KiezelPay, `manifest-pro.xml`, the same watches). Pro adds a Minute marks setting, on the watch and in the phone app: small marks for the minutes between the hour marks (off by default).
 - `monkey.jungle` builds Lite and `pro.jungle` builds Pro; both are built together with `common.jungle`, which holds the watch settings they share. Both compile `source/`; Pro adds `source-pro/` and `resources-pro/`. In shared code, `(:pro)` marks what only Pro gets and `(:lite)` what only Lite gets.
 - Add `--pro` to either script below to build Pro.
 
@@ -64,4 +64,4 @@ Files of interest
 - `resources-amoled/` — the Smooth seconds setting, which only AMOLED watches get; `common.jungle` adds this folder for their screen sizes.
 - `manifest.xml` — app manifest (targets Garmin's colour-screen watches from 2019 onward; not the black-and-white Instinct models and Descent G1, or the Forerunner 45 and Swim 2).
 - `common.jungle` and `personality/` — the launcher icon's size on older watches whose Garmin profile doesn't give one.
-- `source-pro/`, `resources-pro/` and `manifest-pro.xml` — what only Pro has (its name, for now). `barrels/kpay/` — KiezelPay's Garmin library 2.0.0, the same file as the owner's other apps, for Pro's purchase.
+- `source-pro/`, `resources-pro/` and `manifest-pro.xml` — what only Pro has: its name and its settings. The drawing for them is in `source/MinimalismFaceView.mc`, marked `(:pro)`. `barrels/kpay/` — KiezelPay's Garmin library 2.0.0, the same file as the owner's other apps, for Pro's purchase.

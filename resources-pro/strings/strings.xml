@@ -1,4 +1,5 @@
 <strings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
-    <!-- Pro only: these override resources/strings/strings.xml -->
+    <!-- Pro only: AppName overrides resources/strings/strings.xml -->
     <string id="AppName">Minimalism Face Pro</string>
+    <string id="MinuteMarksTitle">Minute marks</string>
 </strings>

@@ -12,6 +12,9 @@ Minimalism Face Pro
 
 (to come)
 
+Pro's features so far (2026-11-30), on top of everything in Lite:
+- Minute marks (off by default): small marks for the minutes between the hour marks.
+
 ## What's new
 
 (to come: 1.0.0)

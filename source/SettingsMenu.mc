@@ -3,7 +3,8 @@ import Toybox.WatchUi;
 
 // The face's settings menu on the watch: an entry for each of the four data fields and "Dial", each
 // showing its current choice underneath (selecting one opens the list of its choices), a
-// "Seconds hand" switch and, on AMOLED watches, a "Smooth seconds" switch.
+// "Seconds hand" switch, in Pro a "Minute marks" switch, and, on AMOLED watches, a
+// "Smooth seconds" switch. The phone's settings page has them in the same order.
 class SettingsMenu extends WatchUi.Menu2 {
 
     function initialize() {
@@ -15,6 +16,10 @@ class SettingsMenu extends WatchUi.Menu2 {
         }
         addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.DialTitle) as String, dialLabel(Settings.dial), :dial, null));
         addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.SecondsTitle) as String, null, :seconds, Settings.secondsHand, null));
+        // Pro's settings' resources are only in its builds (resources-pro)
+        if (Rez.Strings has :MinuteMarksTitle) {
+            addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.MinuteMarksTitle) as String, null, :minuteMarks, Settings.minuteMarks, null));
+        }
         // The setting's resources are only in AMOLED watches' builds (resources-amoled)
         if (Rez.Strings has :SmoothSecondsTitle) {
             addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.SmoothSecondsTitle) as String, null, :smoothSeconds, Settings.smoothSeconds, null));
@@ -58,6 +63,10 @@ class SettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
         }
         if (id == :smoothSeconds) {
             Settings.setSmoothSeconds((item as WatchUi.ToggleMenuItem).isEnabled());
+            return;
+        }
+        if (id == :minuteMarks) {
+            Settings.setMinuteMarks((item as WatchUi.ToggleMenuItem).isEnabled());
             return;
         }
 

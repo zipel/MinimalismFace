@@ -50,6 +50,11 @@ class MinimalismFaceView extends WatchUi.WatchFace {
     // times a second
     private var _hourNumbers as Array<[Number, Number, String]>? = null;
 
+    // Pro: the minute marks' lines, each [x1, y1, x2, y2, minute], worked out once for the Dial choice
+    // they were made for, as the marks next to the numbers depend on it
+    (:pro) private var _minuteMarks as Array<[Float, Float, Float, Float, Number]>? = null;
+    (:pro) private var _minuteMarksDial as Number = -1;
+
     function initialize() {
         WatchFace.initialize();
         _rectangular = System.getDeviceSettings().screenShape == System.SCREEN_SHAPE_RECTANGLE;
@@ -105,6 +110,7 @@ class MinimalismFaceView extends WatchUi.WatchFace {
         }
 
         drawDial(dc, cx, cy, radius);
+        drawMinuteMarks(dc, cx, cy, radius);
         drawFields(dc, cx, cy, radius);
 
         // Hour and minute hands, unless the watch's mechanical hands already show them
@@ -261,6 +267,92 @@ class MinimalismFaceView extends WatchUi.WatchFace {
         if (numbers) {
             drawHourNumbers(dc, cx, cy, radius * 0.97, radius * 0.97, marks ? 3 : 1);
         }
+    }
+
+    // Pro: small marks for the minutes between the hour marks, if the Minute marks setting is on. A
+    // mark that would touch a number is left out.
+    (:pro)
+    private function drawMinuteMarks(dc as Dc, cx as Number, cy as Number, radius as Number) as Void {
+        var dial = Settings.dial;
+        if (!Settings.minuteMarks || dial == Settings.DIAL_NONE) {
+            return;
+        }
+        var lines = _minuteMarks;
+        if (lines == null || _minuteMarksDial != dial) {
+            lines = minuteMarkLines(dc, cx, cy, radius, dial);
+            _minuteMarks = lines;
+            _minuteMarksDial = dial;
+        }
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(2);
+        for (var i = 0; i < lines.size(); i += 1) {
+            var line = lines[i];
+            dc.drawLine(line[0], line[1], line[2], line[3]);
+        }
+    }
+
+    (:lite)
+    private function drawMinuteMarks(dc as Dc, cx as Number, cy as Number, radius as Number) as Void {
+    }
+
+    // Pro: the minute marks' lines, ending where the hour marks end and half their length, or at least 4 px
+    (:pro)
+    private function minuteMarkLines(dc as Dc, cx as Number, cy as Number, radius as Number, dial as Settings.Dial) as Array<[Float, Float, Float, Float, Number]> {
+        var length = radius * 0.035;
+        if (length < 4) {
+            length = 4;
+        }
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var gap = radius * 0.03;
+        var corner = screenCornerRadius(w, h) - 6 - gap;
+
+        // The numbers showing, as boxes around their digits with 2 px to spare: [x, y, half width, half height]
+        var boxes = [] as Array<[Numeric, Numeric, Numeric, Numeric]>;
+        var places = _hourNumbers;
+        if (places != null && (dial == Settings.DIAL_MARKS_AND_NUMBERS || dial == Settings.DIAL_NUMBERS_ONLY)) {
+            var font = Graphics.FONT_TINY;
+            var halfDigit = dc.getFontHeight(font) * 0.3 + 2;
+            var every = (dial == Settings.DIAL_NUMBERS_ONLY) ? 1 : 3;
+            for (var i = every - 1; i < places.size(); i += every) {
+                var place = places[i];
+                boxes.add([place[0], place[1], dc.getTextWidthInPixels(place[2], font) / 2.0 + 2, halfDigit]);
+            }
+        }
+
+        var lines = [] as Array<[Float, Float, Float, Float, Number]>;
+        for (var minute = 1; minute < 60; minute += 1) {
+            if (minute % 5 == 0) {
+                continue;
+            }
+            var angleDeg = 90 - minute * 6;
+            var outer = _rectangular ? distanceToRoundedRect(angleDeg, cx - 6 - gap, cy - 6 - gap, corner) : radius * 0.97;
+            var rad = angleDeg * Math.PI / 180.0;
+            var cos = Math.cos(rad);
+            var sin = Math.sin(rad);
+            var line = [(cx + cos * outer).toFloat(), (cy - sin * outer).toFloat(),
+                (cx + cos * (outer - length)).toFloat(), (cy - sin * (outer - length)).toFloat(), minute];
+            if (!touchesBox(line, boxes)) {
+                lines.add(line);
+            }
+        }
+        return lines;
+    }
+
+    // Pro: true if either end or the middle of the line lies in one of the boxes
+    (:pro)
+    private function touchesBox(line as [Float, Float, Float, Float, Number], boxes as Array<[Numeric, Numeric, Numeric, Numeric]>) as Boolean {
+        for (var i = 0; i < boxes.size(); i += 1) {
+            var box = boxes[i];
+            for (var t = 0; t <= 2; t += 1) {
+                var x = line[0] + (line[2] - line[0]) * t / 2.0;
+                var y = line[1] + (line[3] - line[1]) * t / 2.0;
+                if ((x - box[0]).abs() <= box[2] && (y - box[1]).abs() <= box[3]) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     // Draws every hour's number, or every third one (3, 6, 9 and 12), with its outer edge as far out as
