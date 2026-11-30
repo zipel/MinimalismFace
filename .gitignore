@@ -1,3 +1,4 @@
 bin/
 .DS_Store
-screenshots/
+store/screenshots/*
+!store/screenshots/minimalism-*.png

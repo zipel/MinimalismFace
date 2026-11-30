@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Store hero image for Minimalism Face, 1440 x 720. Render with tools/store-screenshots/hero.sh. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1440px; height: 720px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 78% 50%, #3a0d10 0%, #160607 45%, #070707 100%);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #fff;
+    position: relative;
+  }
+  .text { position: absolute; left: 90px; top: 175px; width: 600px; }
+  h1 { font-size: 74px; white-space: nowrap; font-weight: 800; margin: 0; letter-spacing: -2px; }
+  h1 span { color: #ff2b2b; }
+  .tag { font-size: 38px; font-weight: 300; margin: 18px 0 44px; line-height: 1.25; color: #e8e8e8; }
+  ul { list-style: none; padding: 0; margin: 0; font-size: 27px; line-height: 1.75; color: #cfcfcf; }
+  li::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+    background: #ff2b2b; margin-right: 18px; vertical-align: middle; }
+  .watch { position: absolute; border-radius: 50%; background: #000;
+    box-shadow: 0 0 0 14px #2b2b2b, 0 0 0 18px #4a4a4a, 0 30px 70px rgba(0,0,0,.8); overflow: hidden; }
+  .watch img { width: 100%; height: 100%; display: block; }
+  .w1 { width: 330px; height: 330px; left: 700px; top: 330px; }
+  .w2 { width: 400px; height: 400px; left: 930px; top: 70px; z-index: 2; }
+  .w3 { width: 300px; height: 300px; left: 1110px; top: 400px; z-index: 3; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <h1>Minimalism <span>Face</span></h1>
+    <p class="tag">A clean analog watch face.<br>Only what you choose to see.</p>
+    <ul>
+      <li>Five dials, from bare to all twelve numbers</li>
+      <li>Date, battery, steps or heart rate</li>
+      <li>Dimmed always-on mode on AMOLED</li>
+    </ul>
+  </div>
+  <div class="watch w1"><img src="screenshots/minimalism-2-four-fields.png" alt=""></div>
+  <div class="watch w2"><img src="screenshots/minimalism-1-classic.png" alt=""></div>
+  <div class="watch w3"><img src="screenshots/minimalism-3-numbers.png" alt=""></div>
+</body>
+</html>

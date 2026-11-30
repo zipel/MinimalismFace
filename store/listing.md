@@ -52,18 +52,25 @@ Enjoying this watch face? You can support its development with a donation: https
 
 ## Images
 
-| Image | Garmin's spec | Status |
+Screenshots in `screenshots/`, from the fēnix 8 AMOLED 47mm simulator (454 x 454), taken 2026-11-30 with
+`tools/store-screenshots/run.sh` and the simulator's File > Save Screen Capture. The time (10:09:22) and readings
+(78% battery, 6,234 steps, 62 bpm) are made up. Upload them in this order:
+
+1. `minimalism-1-classic.png`: the default face, outline and hour marks, date at the bottom
+2. `minimalism-2-four-fields.png`: marks and numbers, with date, heart rate, battery and steps around the centre
+3. `minimalism-3-numbers.png`: all twelve numbers, battery on the left and date on the right
+4. `minimalism-4-marks-steps.png`: marks only, steps and date, no seconds hand
+5. `minimalism-5-bare.png`: no dial at all, just the hands
+6. `minimalism-6-always-on.png`: the dimmed always-on face
+
+| Image | File | Limit |
 |---|---|---|
-| Store icon | 500 × 500 px, sRGB, about 10 px padding, no black or transparent background | `icon.png` (edit `icon.svg`, then re-export) |
-| Screenshots | No size given; simulator captures are the norm | To do, see below |
-| Hero image | 1440 × 720 px; not mentioned on the submission page | Not made |
+| Store icon | `icon.png` (edit `icon.svg`, then re-export) | 500 x 500, sRGB, no black or transparent background |
+| Cover image | `cover.png`, 500 x 500, 108 KB (`cover.gif` if the PNG is refused) | 500 x 500, 300 KB |
+| Screenshots | the six above, 1 to 10 KB each | 150 KB each |
+| Hero image | `hero.png`, 1440 x 720, from `hero.html` | not on the submission page as of 2026-10-24; check the upload form |
 
-The captures made so far are in `screenshots/`, which `.gitignore` keeps out of git.
+`tools/store-screenshots/hero.sh` renders `hero.png` and `square.png` (1000 x 1000, from `square.html`) and makes
+the cover from the square. Never upload `hero.png` or `square.png` to the store: both are over its limits.
 
-### Taking screenshots example
-
-1. Run the face in the Connect IQ simulator for `fenix847mm` (fēnix 8 AMOLED 47mm).
-2. Bring the simulator window to the front, press Cmd+Shift+4, then Space, then Option-click the window. The PNG lands on your desktop without a shadow; move it to `store/screenshots/`.
-3. Repeat with `fenix843mm` (fēnix 8 AMOLED 43mm) if you want both sizes.
-
-Specs are from [Garmin's Connect IQ brand guidelines](https://developer.garmin.com/brand-guidelines/connect-iq/) and the [submission page](https://developer.garmin.com/connect-iq/submit-an-app/); both say they may change, so check the upload form.
+The older captures in `screenshots/` (2026-10-24 to 2026-10-31) stay out of git; the six above are in it.
