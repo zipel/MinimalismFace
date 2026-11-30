@@ -1,7 +1,8 @@
 #!/bin/bash
 # Builds the face for one watch and shows it in the Connect IQ simulator.
 #
-# Usage: tools/simulator.sh <device> [developer-key]
+# Usage: tools/simulator.sh [--pro] <device> [developer-key]
+#   --pro          build Minimalism Face Pro instead of Lite
 #   device         the watch to simulate, e.g. fenix847mm (fēnix 8 AMOLED 47mm);
 #                  the product ids in manifest.xml are the choices
 #   developer-key  path to your developer key; by default developer_key in the
@@ -9,6 +10,13 @@
 #
 # The SDK is the one in $CONNECTIQ_SDK, or else the one selected in the SDK Manager.
 
+JUNGLE="monkey.jungle;common.jungle"
+APP=MinimalismFace
+if [ "$1" = "--pro" ]; then
+    JUNGLE="pro.jungle;common.jungle"
+    APP=MinimalismFacePro
+    shift
+fi
 DEVICE="$1"
 KEY="$2"
 
@@ -18,7 +26,7 @@ if [ "$DEVICE" = "ERR_NO_DEVICE" ]; then
     exit 1
 fi
 if [ -z "$DEVICE" ]; then
-    echo "Usage: $0 <device> [developer-key], for example: $0 fenix847mm" >&2
+    echo "Usage: $0 [--pro] <device> [developer-key], for example: $0 fenix847mm" >&2
     exit 1
 fi
 
@@ -50,7 +58,7 @@ if [ ! -x "$SDK/bin/monkeyc" ]; then
 fi
 
 OUT=bin/simulator
-"$SDK/bin/monkeyc" -d "$DEVICE" -f monkey.jungle -o "$OUT/MinimalismFace.prg" -y "$KEY" -w || exit 1
+"$SDK/bin/monkeyc" -d "$DEVICE" -f "$JUNGLE" -o "$OUT/$APP.prg" -y "$KEY" -w || exit 1
 
 # Open the simulator, or bring it to the front, and wait until it can receive apps
 open -a "$SDK/bin/ConnectIQ.app"
@@ -66,5 +74,6 @@ done
 
 # Send the face, plus its settings file so File > Edit Persistent Storage can change its settings.
 # monkeydo keeps running and shows the face's output until the face is closed.
-"$SDK/bin/monkeydo" "$OUT/MinimalismFace.prg" "$DEVICE" \
-    -a "$OUT/MinimalismFace-settings.json:GARMIN/Settings/MinimalismFace-settings.json"
+# Each edition keeps its own .prg name, as the simulator remembers the name an app was first installed under.
+"$SDK/bin/monkeydo" "$OUT/$APP.prg" "$DEVICE" \
+    -a "$OUT/$APP-settings.json:GARMIN/Settings/$APP-settings.json"

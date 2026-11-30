@@ -2,7 +2,7 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Build & Run Simulator",
+            "label": "Build & Run Simulator (Lite)",
             "detail": "Builds the face for the watch you pick and shows it in the Connect IQ simulator",
             "type": "shell",
             "command": "./tools/simulator.sh",
@@ -19,11 +19,43 @@
             "problemMatcher": []
         },
         {
-            "label": "Export for Connect IQ Store",
+            "label": "Build & Run Simulator (Pro)",
+            "detail": "Builds Minimalism Face Pro for the watch you pick and shows it in the Connect IQ simulator",
+            "type": "shell",
+            "command": "./tools/simulator.sh",
+            "args": [
+                "--pro",
+                "${command:monkeyc.getTargetDevice}",
+                "${config:monkeyC.developerKeyPath}"
+            ],
+            "presentation": {
+                "reveal": "always"
+            },
+            "runOptions": {
+                "instancePolicy": "terminateOldest"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Export for Connect IQ Store (Lite)",
             "detail": "Builds bin/MinimalismFace.iq, the file to upload to the Connect IQ Store",
             "type": "shell",
             "command": "./tools/export.sh",
             "args": [
+                "${config:monkeyC.developerKeyPath}"
+            ],
+            "presentation": {
+                "reveal": "always"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Export for Connect IQ Store (Pro)",
+            "detail": "Builds bin/MinimalismFacePro.iq, the file to upload to the Pro store entry",
+            "type": "shell",
+            "command": "./tools/export.sh",
+            "args": [
+                "--pro",
                 "${config:monkeyC.developerKeyPath}"
             ],
             "presentation": {

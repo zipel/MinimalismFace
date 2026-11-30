@@ -1,12 +1,21 @@
 #!/bin/bash
-# Builds bin/MinimalismFace.iq, the package to upload to the Connect IQ Store.
+# Builds the package to upload to the Connect IQ Store: bin/MinimalismFace.iq (Lite), or
+# bin/MinimalismFacePro.iq with --pro. The two are separate store entries.
 #
-# Usage: tools/export.sh [developer-key]
+# Usage: tools/export.sh [--pro] [developer-key]
+#   --pro          build Minimalism Face Pro instead of Lite
 #   developer-key  path to your developer key; by default developer_key in the
 #                  folder that contains this project
 #
 # The SDK is the one in $CONNECTIQ_SDK, or else the one selected in the SDK Manager.
 
+JUNGLE="monkey.jungle;common.jungle"
+APP=MinimalismFace
+if [ "$1" = "--pro" ]; then
+    JUNGLE="pro.jungle;common.jungle"
+    APP=MinimalismFacePro
+    shift
+fi
 KEY="$1"
 
 # A key path you give is relative to the folder you ran this from
@@ -34,4 +43,4 @@ if [ ! -x "$SDK/bin/monkeyc" ]; then
     exit 1
 fi
 
-"$SDK/bin/monkeyc" -e -r -f monkey.jungle -o bin/MinimalismFace.iq -y "$KEY" -w
+"$SDK/bin/monkeyc" -e -r -f "$JUNGLE" -o "bin/$APP.iq" -y "$KEY" -w

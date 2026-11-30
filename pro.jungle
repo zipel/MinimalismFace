@@ -1,0 +1,9 @@
+# Minimalism Face Pro, the paid edition (KiezelPay). The watch settings both editions share are
+# in common.jungle, so build with both: monkeyc -f "pro.jungle;common.jungle" ...
+# Pro has its own store entry, so its own manifest and app id (manifest-pro.xml, the same watches
+# as manifest.xml). It compiles source/ and source-pro/, keeps code marked (:pro) and drops code
+# marked (:lite). resources-pro/ comes after resources/ and overrides it (the app name).
+project.manifest = manifest-pro.xml
+base.sourcePath = source;source-pro
+base.resourcePath = resources;resources-pro
+base.excludeAnnotations = lite

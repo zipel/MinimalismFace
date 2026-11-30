@@ -4,10 +4,19 @@ Shared rules for all the owner's Garmin apps are in `../CLAUDE.md`, which Claude
 
 A minimal analog Garmin Connect IQ watch face, written in Monkey C. It runs on about 100 colour watches from 2019 onward (`manifest.xml`, minApiLevel 1.2.0).
 
+## Two editions: Lite and Pro (2026-11-30)
+- Minimalism Face (Lite, free) and Minimalism Face Pro (paid, KiezelPay) come from this one tree. They are separate Connect IQ Store entries with their own app ids: `manifest.xml` (Lite, never change its id) and `manifest-pro.xml` (Pro). Both list the same watches: change the product list in both.
+- Jungles: `monkey.jungle` (Lite) or `pro.jungle` (Pro), always built together with `common.jungle`, which holds the shared watch lines: `-f "monkey.jungle;common.jungle"` or `-f "pro.jungle;common.jungle"`. monkeyc refuses to set `project.manifest` twice, so the shared lines can't simply live in `monkey.jungle` with Pro overriding it. `.vscode/settings.json` points the Monkey C extension at Lite's pair.
+- Both compile `source/`; Pro also `source-pro/` (its feature and KiezelPay) and `resources-pro/` (after `resources/`, overriding the app name). In shared code, mark Pro-only code `(:pro)` and Lite-only code `(:lite)`: each edition excludes the other's annotation.
+- KiezelPay: `barrels/kpay/` is the 2.0.0 library the other apps use, not yet wired in. A watch face uses its `clock-kpay.mc` part, which checks the purchase from a background service: Pro then needs the `Background` and `Communications` permissions, and with `Background` every class must be fine in the background scope or carry its annotations, or `-l 3` fails ("not available in all function scopes"). The background gets 64 KB, the face 128 KB. The KiezelPay App id comes from the product the owner creates there.
+- Simulator and builds: `tools/simulator.sh --pro <device>` and `tools/export.sh --pro` (writes `bin/MinimalismFacePro.iq`). Pro's test build is `MinimalismFacePro.prg`, with its own settings store.
+- Store: `store/` is Lite's listing; `store/pro/` is Pro's.
+- Lite keeps the name "Minimalism Face" on the watch and in the store, without "Lite" (owner, 2026-11-30). "Lite" is only this repo's word for it.
+
 ## Where things are
 - `source/MinimalismFaceView.mc`: draws the dial, hands, data fields and the dimmed always-on face. It's about 600 lines, so search it rather than reading all of it.
 - `source/Settings.mc`: settings stored as app properties, including migration. `source/SettingsMenu.mc`: the on-watch settings menu (CIQ 3.2 and later only).
-- `resources/`: the defaults. `resources-amoled/` adds the Smooth seconds setting (the screen sizes it applies to are listed in `monkey.jungle`). `resources-venu445mm/` and `resources-vivoactive5/` hold per-watch drawables. `personality/` holds launcher icon sizes for older watches.
+- `resources/`: the defaults. `resources-amoled/` adds the Smooth seconds setting (the screen sizes it applies to are listed in `common.jungle`). `resources-venu445mm/` and `resources-vivoactive5/` hold per-watch drawables. `personality/` holds launcher icon sizes for older watches.
 - `README.md` (user docs) and `store/listing.md` (store text) describe every setting. Update both when a feature changes, and add a line to "What's new" in the listing for each release.
 
 ## Settings and design decisions
@@ -24,11 +33,11 @@ The developer key is `../developer_key`. The SDK comes from `$CONNECTIQ_SDK` or 
 - Simulator: `tools/simulator.sh <product-id>`, for example `fenix847mm`. It builds `bin/simulator/MinimalismFace.prg` and keeps running until the face closes.
 - Store package: `tools/export.sh`, which writes `bin/MinimalismFace.iq`.
 - To build for every watch at once, add `-e -r` (about 180 builds for 110 watches). It should finish with 0 warnings.
-- Before committing, build with strict type checking: `"$SDK/bin/monkeyc" -d fenix847mm -f monkey.jungle -o bin/check.prg -y ../developer_key -l 3 -w`.
+- Before committing, build both editions with strict type checking: `"$SDK/bin/monkeyc" -d fenix847mm -f "monkey.jungle;common.jungle" -o bin/check.prg -y ../developer_key -l 3 -w`, and again with `pro.jungle;common.jungle`.
 
 ## Simulator quirks (SDK 9.3.0)
 - Only the first monkeydo run after a simulator restart responds. Quit the simulator (`osascript -e 'quit app "ConnectIQ"'`) before each run.
-- Always name test builds `MinimalismFace.prg`. The simulator remembers the first name an app was installed under, and the settings editor breaks if the name differs ("No settings file found for this app"). To fix it, quit the simulator and delete the wrong name's files from `$TMPDIR/com.garmin.connectiq/GARMIN/APPS/` (`MEDIA`, `SETTINGS` and `DATA`).
+- Always name test builds `MinimalismFace.prg` (Pro: `MinimalismFacePro.prg`). The simulator remembers the first name an app was installed under, and the settings editor breaks if the name differs ("No settings file found for this app"). To fix it, quit the simulator and delete the wrong name's files from `$TMPDIR/com.garmin.connectiq/GARMIN/APPS/` (`MEDIA`, `SETTINGS` and `DATA`).
 - To test with a given step count, try Simulation > Activity Monitoring > Set Activity Monitor Info (not yet confirmed by clicking it). Otherwise hard-code the value temporarily in `refreshReadings`, and revert it before exporting.
 - `Properties.setValue` values are only saved reliably on a clean quit, not a kill.
 - There is one settings store per app, shared by every device, so test values carry over into the owner's own runs. Say what a test leaves behind.

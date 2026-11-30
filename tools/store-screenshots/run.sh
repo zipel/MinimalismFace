@@ -39,7 +39,8 @@ if [ ! -f key.der ]; then
 fi
 sed -e 's/id="db7870cd-efb3-40fd-a206-95fdb309e335"/id="7d2c4e91-3b5a-4f08-9c6e-1a2b3c4d5e6f"/' \
     -e 's/entry="MinimalismFaceApp"/entry="ScreenshotHarnessApp"/' "$REPO/manifest.xml" > manifest.xml
-sed -e 's/^project.manifest.*/project.manifest = manifest.xml/' "$REPO/monkey.jungle" > monkey.jungle
+# Lite's jungle and the shared watch settings in one file, compiling app/ and driver/
+sed -e '/^base.sourcePath/d' "$REPO/monkey.jungle" "$REPO/common.jungle" > monkey.jungle
 printf 'base.sourcePath = app;driver\n' >> monkey.jungle
 for folder in "$REPO"/resources "$REPO"/resources-* "$REPO"/personality "$REPO/source"; do
   rsync -a --delete "$folder/" "$WORK/$(basename "$folder")/"
