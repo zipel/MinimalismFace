@@ -6,7 +6,9 @@
 # 6,234 steps and 62 bpm, and the harness switches the look every 40 s, printing
 # "SHOT <n> <name>" as each is ready to capture with File > Save Screen Capture.
 #
-# Usage: tools/store-screenshots/run.sh [device]    (default fenix847mm; takes about 4 minutes)
+# Usage: tools/store-screenshots/run.sh [--pro] [device]    (default fenix847mm; about 4 minutes)
+#   --pro  Pro's looks instead (ProScreenshotHarnessApp.mc: the Flashlight, about 7 minutes for 10);
+#          ONLY=<n> shows just shot n, e.g. ONLY=10 tools/store-screenshots/run.sh --pro venux1
 #
 # The simulator must be open and free. The build is named Screenshots.prg, not
 # MinimalismFace.prg, so the simulator keeps the real face's name and settings apart.
@@ -17,6 +19,11 @@ REPO="$PWD"
 HERE="$REPO/tools/store-screenshots"
 WORK="${TMPDIR:-/tmp}/minimalism-screenshots"
 WORK="${WORK%/}"
+PRO=""
+if [ "${1:-}" = "--pro" ]; then
+  PRO=1
+  shift
+fi
 DEVICE="${1:-fenix847mm}"
 CIQ_DIR="$HOME/Library/Application Support/Garmin/ConnectIQ"
 SDK="${CONNECTIQ_SDK:-$(head -n 1 "$CIQ_DIR/current-sdk.cfg")}"
@@ -37,19 +44,33 @@ if [ ! -f key.der ]; then
   openssl genrsa -out key.pem 4096 2>/dev/null
   openssl pkcs8 -topk8 -inform PEM -outform DER -in key.pem -out key.der -nocrypt
 fi
-sed -e 's/id="db7870cd-efb3-40fd-a206-95fdb309e335"/id="7d2c4e91-3b5a-4f08-9c6e-1a2b3c4d5e6f"/' \
-    -e 's/entry="MinimalismFaceApp"/entry="ScreenshotHarnessApp"/' "$REPO/manifest.xml" > manifest.xml
-# Lite's jungle and the shared watch settings in one file, compiling app/ and driver/
-sed -e '/^base.sourcePath/d' "$REPO/monkey.jungle" "$REPO/common.jungle" > monkey.jungle
-printf 'base.sourcePath = app;driver\n' >> monkey.jungle
-for folder in "$REPO"/resources "$REPO"/resources-* "$REPO"/personality "$REPO/source"; do
+if [ -n "$PRO" ]; then
+  # Pro's manifest under its own throwaway id, and Pro's jungle with source-pro/ as pro/
+  sed -e 's/id="698b08d6-cd35-471f-882c-a1f1dd522b5c"/id="7d2c4e91-3b5a-4f08-9c6e-1a2b3c4d5e70"/' \
+      -e 's/entry="MinimalismFaceApp"/entry="ScreenshotHarnessApp"/' "$REPO/manifest-pro.xml" > manifest.xml
+  sed -e '/^base.sourcePath/d' -e 's/^project.manifest.*/project.manifest = manifest.xml/' \
+      "$REPO/pro.jungle" "$REPO/common.jungle" > monkey.jungle
+  printf 'base.sourcePath = app;pro;driver\n' >> monkey.jungle
+else
+  sed -e 's/id="db7870cd-efb3-40fd-a206-95fdb309e335"/id="7d2c4e91-3b5a-4f08-9c6e-1a2b3c4d5e6f"/' \
+      -e 's/entry="MinimalismFaceApp"/entry="ScreenshotHarnessApp"/' "$REPO/manifest.xml" > manifest.xml
+  # Lite's jungle and the shared watch settings in one file, compiling app/ and driver/
+  sed -e '/^base.sourcePath/d' "$REPO/monkey.jungle" "$REPO/common.jungle" > monkey.jungle
+  printf 'base.sourcePath = app;driver\n' >> monkey.jungle
+fi
+for folder in "$REPO"/resources "$REPO"/resources-* "$REPO"/personality "$REPO/source" "$REPO/source-pro"; do
   rsync -a --delete "$folder/" "$WORK/$(basename "$folder")/"
 done
-rm -rf app driver
+rm -rf app pro driver
 mv source app
+[ -n "$PRO" ] && mv source-pro pro
 mkdir driver
 rm app/MinimalismFaceApp.mc
-cp "$HERE/ScreenshotHarnessApp.mc" driver/
+if [ -n "$PRO" ]; then
+  sed -e "s/^const ONLY = 0;/const ONLY = ${ONLY:-0};/" "$HERE/ProScreenshotHarnessApp.mc" > driver/ScreenshotHarnessApp.mc
+else
+  cp "$HERE/ScreenshotHarnessApp.mc" driver/
+fi
 # Fixed time and readings, so every capture looks the same
 sed -i '' -e 's/System\.getClockTime()/harnessClockTime()/' \
   -e 's/ActivityMonitor\.getInfo()\.steps/6234/' \

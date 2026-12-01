@@ -68,6 +68,8 @@ class HarnessView extends MinimalismFaceView {
         if (_shot >= SHOTS.size()) {
             System.println("SHOTS DONE");
             System.exit();
+            // A watch face doesn't end at System.exit() (simulator, 2026-12-01)
+            return;
         }
         var s = SHOTS[_shot] as Array;
         Settings.fields = [s[1], s[2], s[3], s[4]] as Array<Settings.Field>;

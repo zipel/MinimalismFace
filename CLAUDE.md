@@ -13,7 +13,7 @@ A minimal analog Garmin Connect IQ watch face, written in Monkey C. It runs on a
 - Simulator and builds: `tools/simulator.sh --pro <device>` and `tools/export.sh --pro` (writes `bin/MinimalismFacePro.iq`). Pro's test build is `MinimalismFacePro.prg`, with its own settings store.
 - Pro's settings (2026-11-30): Minute marks (`MinuteMarks`, on) and Flashlight (`Flashlight`, on). `Settings.loadPro()` reads them in Pro and is empty in Lite, so they stay off there. Their switches come after Seconds hand, on the watch and the phone alike (the phone lists `resources-pro/settings` after `resources/settings`).
 - Minute marks: 46 to 48 lines, cached per Dial choice (`_minuteMarks`), leaving out any that would touch a number's box. Flashlight: after `drawDial` and before the data fields and hands, `hideOutsideBeams` paints black sectors (one `fillPolygon` from the centre each, out past the screen's corners) everywhere but 19 degrees either side of the hour and minute hands (3 minutes plus 1 degree, so a mark 3 minutes away shows whole). With the flashlight on, minute marks outside the beams aren't drawn at all, to save frame time.
-- Store: `store/` is Lite's listing; `store/pro/` is Pro's.
+- Store: `store/` is Lite's listing; `store/pro/` is Pro's, with its screenshots in `store/pro/screenshots/` from `tools/store-screenshots/run.sh --pro` (`ProScreenshotHarnessApp.mc`; `ONLY=<n>` for one shot, as for the Venu X1).
 - Lite keeps the name "Minimalism Face" on the watch and in the store, without "Lite" (owner, 2026-11-30). "Lite" is only this repo's word for it.
 
 ## Where things are
