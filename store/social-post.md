@@ -1,8 +1,8 @@
 # Social media post
 
 Written 2026-12-04 for the free edition (Lite), in the layout of MicMemoPro's `store/social-post.md`: a plain list of
-what the face does. Image: `social.png` (1080 x 1080, from `social.html`, rendered by `tools/store-screenshots/hero.sh`),
-showing the six store screenshots.
+what the face does. Image: `social.png` (1080 x 1080, from `social.html`, rendered on its own by the `garmin-social-post`
+skill, not by `hero.sh`), showing the six store screenshots.
 
 ```text
 Minimalism Face is a clean analog watch face for Garmin watches, and it's free.
