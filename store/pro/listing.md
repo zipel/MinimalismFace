@@ -117,6 +117,8 @@ with its faint cone of light; 1 to 9 on the fēnix 8 AMOLED 47mm, 454 x 454; 10 
 - [ ] KiezelPay wired in (`barrels/kpay/`, `clock-kpay.mc`, the `Background` and `Communications` permissions) with
       the product's App id. Then re-check the "Buying" paragraph against what the face really shows while unpaid.
 - [ ] A test purchase in test mode, then test mode off in the uploaded build.
+- [x] Privacy notice published at https://zipel.github.io/minimalismfacepro/privacy (2026-12-04), from
+      `privacy.html` here: change both together.
 - [ ] The privacy notice still names everything KiezelPay sends, once it is wired in.
 - [ ] Real-watch test on the fēnix 8 AMOLED 47mm, unpaid and paid.
 - [ ] `tools/export.sh --pro`: `bin/MinimalismFacePro.iq`, version 1.0.0.
