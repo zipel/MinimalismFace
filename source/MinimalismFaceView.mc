@@ -85,7 +85,7 @@ class MinimalismFaceView extends WatchUi.WatchFace {
         if (dc has :setAntiAlias) {
             dc.setAntiAlias(true);
         }
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.setColor(Graphics.COLOR_WHITE, backgroundColor());
         dc.clear();
 
         var clockTime = System.getClockTime();
@@ -359,11 +359,38 @@ class MinimalismFaceView extends WatchUi.WatchFace {
         return false;
     }
 
-    // Pro: the flashlight. The hour and minute hands each light the dial 3 minutes either side of
-    // where they point (18 degrees, plus 1 so a mark 3 minutes away shows whole), and the rest of the
+    // Pro: the flashlight. The hour and minute hands each light the dial 4 minutes either side of
+    // where they point (24 degrees, plus 1 so a mark 4 minutes away shows whole), and the rest of the
     // dial is painted over in black. The seconds hand lights nothing. This runs after the dial is drawn
-    // and before the data fields and hands, so it covers only the dial.
-    (:pro) private const BEAM_HALF_DEG = 19;
+    // and before the data fields and hands, so it covers only the dial. On AMOLED screens the screen
+    // was cleared to BEAM_LIGHT, so what this leaves is a faint cone of light from the centre across
+    // each beam.
+    (:pro) private const BEAM_HALF_DEG = 25;
+
+    // Pro: the beams' light, one faint grey. Channels that are multiples of 8 stay grey in the AMOLED
+    // screens' 16-bit colour.
+    (:pro) private const BEAM_LIGHT = 0x181818;
+
+    // The colour the screen is cleared to: black, or in Pro with the flashlight on, the beams' light,
+    // which hideOutsideBeams then paints black everywhere outside the beams. Only on AMOLED screens,
+    // the ones with the Smooth seconds setting (common.jungle lists their sizes): MIP's 64 colours
+    // would turn the grey black, and requiresBurnInProtection can't tell, as on the original Venu
+    // models and the D2 Air it means low power (Garmin's AMOLED FAQ in the SDK). The always-on face
+    // needs black, and _isAwake is only a guess until the first sleep event, so the watch is asked
+    // too: newer ones give their display mode, the older ones that flag.
+    (:pro)
+    private function backgroundColor() as Graphics.ColorType {
+        if (!_isAwake || !Settings.flashlight || Settings.dial == Settings.DIAL_NONE || !(Rez.Strings has :SmoothSecondsTitle)) {
+            return Graphics.COLOR_BLACK;
+        }
+        var highPower = (System has :getDisplayMode) ? watchConfirmsAwake() : !needsBurnInProtection();
+        return highPower ? BEAM_LIGHT : Graphics.COLOR_BLACK;
+    }
+
+    (:lite)
+    private function backgroundColor() as Graphics.ColorType {
+        return Graphics.COLOR_BLACK;
+    }
 
     (:pro)
     private function hideOutsideBeams(dc as Dc, cx as Number, cy as Number, hourAngleDeg as Numeric, minuteAngleDeg as Numeric) as Void {
@@ -562,15 +589,38 @@ class MinimalismFaceView extends WatchUi.WatchFace {
         var left = (x - (w + nubWidth) / 2.0 + 0.5).toNumber();
         var top = (y - h / 2.0 + 0.5).toNumber();
 
-        // Outline drawn as a filled body with its inside cleared, so it is the same on every watch
+        // Outline drawn as a filled body without its inside (fillBatteryOutline), so it is the same on
+        // every watch
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(left, top, w, h, line + 1);
         dc.fillRectangle(left + w, top + (h - nubHeight) / 2, nubWidth, nubHeight);
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(left + line, top + line, w - 2 * line, h - 2 * line);
+        fillBatteryOutline(dc, left, top, w, h, line);
 
         dc.setColor(level <= 10 ? Graphics.COLOR_RED : Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
         dc.drawText(left + w / 2, top + h / 2, font, text, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    // The battery's body as an outline `line` px wide, in the current colour. Lite fills the body and
+    // clears its inside to black.
+    (:lite)
+    private function fillBatteryOutline(dc as Dc, left as Number, top as Number, w as Number, h as Number, line as Number) as Void {
+        dc.fillRoundedRectangle(left, top, w, h, line + 1);
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(left + line, top + line, w - 2 * line, h - 2 * line);
+    }
+
+    // Pro leaves the inside alone, so the flashlight's light shows through it: it fills the same body
+    // four times, each time clipped to one side of the outline.
+    (:pro)
+    private function fillBatteryOutline(dc as Dc, left as Number, top as Number, w as Number, h as Number, line as Number) as Void {
+        dc.setClip(left, top, w, line);
+        dc.fillRoundedRectangle(left, top, w, h, line + 1);
+        dc.setClip(left, top + h - line, w, line);
+        dc.fillRoundedRectangle(left, top, w, h, line + 1);
+        dc.setClip(left, top + line, line, h - 2 * line);
+        dc.fillRoundedRectangle(left, top, w, h, line + 1);
+        dc.setClip(left + w - line, top + line, line, h - 2 * line);
+        dc.fillRoundedRectangle(left, top, w, h, line + 1);
+        dc.clearClip();
     }
 
     // Step count: two footprints and the count, e.g. "6K", centred on (x, y). The left foot is
