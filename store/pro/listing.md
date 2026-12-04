@@ -82,6 +82,18 @@ Enjoy the light show on your wrist!
 - ANT+ profiles: No
 - Monetization: Yes, Other > Third-Party Payments (KiezelPay)
 
+## Images
+
+| Image | File | Limit |
+|---|---|---|
+| Cover image | `cover.png`, 500 x 500, 99 KB (`cover.gif` if the PNG is refused) | 500 x 500, 300 KB |
+| Screenshots | the ten below, 5 to 11 KB each | 150 KB each |
+| Hero image | `hero.png`, 1440 x 720, 355 KB, from `hero.html` | exactly 1440 x 720, at most 2048 KB |
+| KiezelPay product image | `square.png`, 1000 x 1000, 262 KB, from `square.html` | not uploaded to the store |
+
+`tools/store-screenshots/hero.sh store/pro` renders the hero, the square and the cover from screenshots 1, 2 and 4.
+The store icon is Lite's `../icon.png` unless Pro gets its own.
+
 ## Screenshots
 
 In `screenshots/`, taken 2026-12-04 with `tools/store-screenshots/run.sh --pro` (the Flashlight on in all of them,
