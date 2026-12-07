@@ -62,7 +62,7 @@ puts it in the email the buyer gets after buying.
 ```text
 Thank you for buying Minimalism Face Pro! Your support keeps the face growing, with new features to come.
 
-Your watch will unlock in a moment, as long as it's connected to your phone. Once the code goes away, the face is yours on this watch for good, with no subscription.
+Your watch will unlock in a moment, as long as it's connected to your phone. Once the code screen goes away, the face is yours on this watch for good, with no subscription.
 
 If you ever reinstall the face, you can unlock it again for free at kzl.io/unlock with your purchase email.
 
