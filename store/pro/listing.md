@@ -1,7 +1,8 @@
 # Connect IQ Store listing: Minimalism Face Pro
 
 Text for the Pro store entry, a separate app from Minimalism Face (Lite, `../listing.md`), and the images it needs.
-Paid through KiezelPay: $1.99 (+VAT), one-time, no trial (owner, 2026-12-04). If the price changes, change it in the
+Paid through KiezelPay (App id 37055665): free for 48 hours, then $0.99 (+VAT), one-time (owner, 2026-12-07; $1.99
+without a trial until then). If the price changes, change it in the
 description below and in KiezelPay's product.
 
 ## App name
@@ -18,7 +19,7 @@ A minimal analog watch face where the hands light the dial. The hour and minute 
 
 Minimalism Face Pro is the free Minimalism Face plus two things you won't find there: the Flashlight and minute marks.
 
-A one-time purchase of $1.99 (+VAT) unlocks Minimalism Face Pro on your watch. No subscription.
+Free for 48 hours, then a one-time purchase of $0.99 (+VAT) unlocks Minimalism Face Pro on your watch. No subscription.
 
 Flashlight
 • The hour and minute hands each light the dial 4 minutes either side of where they point: the marks, numbers and outline there show, everything else stays dark
@@ -43,7 +44,7 @@ Settings
 Change the settings on the watch, from the face's settings in the watch face menu, or in the Connect IQ app on your phone. On the Approach S62, the vívoactive 3 models and the vívolife, the settings are only in the Connect IQ app.
 
 Buying Minimalism Face Pro
-The watch face shows a code: enter it at kzl.io/code to buy. Payment is handled by KiezelPay, and the purchase unlocks Minimalism Face Pro on that watch. The purchase is checked through your phone, so the watch needs to be connected to it to unlock. KiezelPay refunds purchases within 30 days; ask them through their helpdesk.
+After the 48-hour trial, the watch face shows a code: enter it at kzl.io/code to buy. Payment is handled by KiezelPay, and the purchase unlocks Minimalism Face Pro on that watch. The trial and the purchase are checked through your phone, so the watch needs to be connected to it to unlock. KiezelPay refunds purchases within 30 days; ask them through their helpdesk.
 
 Good to know
 • Want to try the look first? The free Minimalism Face has the same dials and data fields, without the Flashlight and minute marks.
