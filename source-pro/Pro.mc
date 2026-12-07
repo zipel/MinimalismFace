@@ -72,7 +72,7 @@ module Pro {
         if (core != null && core.shouldShowDialog()) {
             // The JSON answer gives it as a number (simulator, 2026-12-07), though the library says String
             var code = core.kpayStorage[KPayClock.KPAY_PAYMENTCODE];
-            return code != null ? code.toString() : null;
+            return code != null ? (code as Object).toString() : null;
         }
         return null;
     }
