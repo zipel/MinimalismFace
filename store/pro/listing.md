@@ -118,7 +118,9 @@ with its faint cone of light; 1 to 9 on the fēnix 8 AMOLED 47mm, 454 x 454; 10 
 - [x] KiezelPay wired in (2026-12-07): `source-pro/kpay/`, App id 37055665, the `Background` and `Communications`
       permissions. After the trial the face shows the free look, a padlock and the code (seen in the simulator, test
       mode); the "Buying" paragraph says so.
-- [ ] A test purchase in test mode, then `"TEST_MODE" => false` in `source-pro/kpay_config.mc` (export refuses otherwise).
+- [x] A test purchase in test mode (2026-12-07, simulator): code entered at kzl.io/code, and the next background
+      check unlocked the face.
+- [ ] Then `"TEST_MODE" => false` in `source-pro/kpay_config.mc` (export refuses otherwise).
 - [x] Privacy notice published at https://zipel.github.io/minimalismfacepro/privacy (2026-12-04), from
       `privacy.html` here: change both together.
 - [ ] The privacy notice still names everything KiezelPay sends, once it is wired in.
