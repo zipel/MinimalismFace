@@ -85,6 +85,7 @@ class MinimalismFaceView extends WatchUi.WatchFace {
         if (dc has :setAntiAlias) {
             dc.setAntiAlias(true);
         }
+        updateLock();
         dc.setColor(Graphics.COLOR_WHITE, backgroundColor());
         dc.clear();
 
@@ -275,7 +276,7 @@ class MinimalismFaceView extends WatchUi.WatchFace {
     (:pro)
     private function drawMinuteMarks(dc as Dc, cx as Number, cy as Number, radius as Number, hourAngleDeg as Numeric, minuteAngleDeg as Numeric) as Void {
         var dial = Settings.dial;
-        if (!Settings.minuteMarks || dial == Settings.DIAL_NONE) {
+        if (!Settings.minuteMarks || Settings.locked || dial == Settings.DIAL_NONE) {
             return;
         }
         var lines = _minuteMarks;
@@ -284,7 +285,7 @@ class MinimalismFaceView extends WatchUi.WatchFace {
             _minuteMarks = lines;
             _minuteMarksDial = dial;
         }
-        var beams = Settings.flashlight;
+        var beams = Settings.flashlight && !Settings.locked;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
         for (var i = 0; i < lines.size(); i += 1) {
@@ -380,7 +381,7 @@ class MinimalismFaceView extends WatchUi.WatchFace {
     // too: newer ones give their display mode, the older ones that flag.
     (:pro)
     private function backgroundColor() as Graphics.ColorType {
-        if (!_isAwake || !Settings.flashlight || Settings.dial == Settings.DIAL_NONE || !(Rez.Strings has :SmoothSecondsTitle)) {
+        if (!_isAwake || !Settings.flashlight || Settings.locked || Settings.dial == Settings.DIAL_NONE || !(Rez.Strings has :SmoothSecondsTitle)) {
             return Graphics.COLOR_BLACK;
         }
         var highPower = (System has :getDisplayMode) ? watchConfirmsAwake() : !needsBurnInProtection();
@@ -394,7 +395,7 @@ class MinimalismFaceView extends WatchUi.WatchFace {
 
     (:pro)
     private function hideOutsideBeams(dc as Dc, cx as Number, cy as Number, hourAngleDeg as Numeric, minuteAngleDeg as Numeric) as Void {
-        if (!Settings.flashlight || Settings.dial == Settings.DIAL_NONE) {
+        if (!Settings.flashlight || Settings.locked || Settings.dial == Settings.DIAL_NONE) {
             return;
         }
         var b = BEAM_HALF_DEG;
@@ -494,8 +495,59 @@ class MinimalismFaceView extends WatchUi.WatchFace {
         var distance = radius * 0.47;
         drawField(dc, Settings.fields[Settings.LOCATION_TOP], cx, cy - distance);
         drawField(dc, Settings.fields[Settings.LOCATION_RIGHT], cx + distance, cy);
-        drawField(dc, Settings.fields[Settings.LOCATION_BOTTOM], cx, cy + distance);
+        if (Settings.locked) {
+            drawLock(dc, cx, cy + distance);
+        } else {
+            drawField(dc, Settings.fields[Settings.LOCATION_BOTTOM], cx, cy + distance);
+        }
         drawField(dc, Settings.fields[Settings.LOCATION_LEFT], cx - distance, cy);
+    }
+
+    // Pro: whether the trial is over and Pro isn't bought (source-pro/Pro.mc)
+    (:pro)
+    private function updateLock() as Void {
+        Settings.locked = Pro.isLocked();
+    }
+
+    (:lite)
+    private function updateLock() as Void {
+    }
+
+    // Pro, locked: a padlock and the purchase code in the bottom data field's place, with where to
+    // enter the code below. The padlock pulses, dark and bright red each second, while the watch is
+    // awake (a watch face updates each second then, once a minute otherwise).
+    (:pro)
+    private function drawLock(dc as Dc, x as Numeric, y as Numeric) as Void {
+        var code = Pro.paymentCode();
+        var font = Graphics.FONT_TINY;
+        var fontHeight = dc.getFontHeight(font);
+        var size = rounded(fontHeight * 0.62);
+        var width = rounded(size * 0.8);
+        var lineY = y - fontHeight * 0.3;
+        var left = drawTextAfterIcon(dc, x, lineY, code != null ? code : "Unlock Pro", width);
+
+        var bright = !_isAwake || System.getClockTime().sec % 2 == 0;
+        dc.setColor(bright ? Graphics.COLOR_RED : 0xAA0000, Graphics.COLOR_TRANSPARENT);
+        var top = lineY - size / 2.0;
+        var radius = size * 0.28;
+        var shackleBottom = top + radius + size * 0.12;
+        var bodyTop = rounded(shackleBottom);
+        var middle = left + width / 2.0;
+        var pen = size * 0.12 < 2 ? 2 : rounded(size * 0.12);
+        dc.setPenWidth(pen);
+        dc.drawArc(rounded(middle), rounded(top + radius), rounded(radius), Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
+        dc.drawLine(rounded(middle - radius), rounded(top + radius), rounded(middle - radius), bodyTop);
+        dc.drawLine(rounded(middle + radius), rounded(top + radius), rounded(middle + radius), bodyTop);
+        dc.fillRoundedRectangle(left, bodyTop, width, rounded(top + size) - bodyTop, 2);
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(rounded(middle), rounded((bodyTop + top + size) / 2.0), size < 20 ? 1 : 2);
+
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, lineY + fontHeight * 0.8, Graphics.FONT_XTINY, "kzl.io/code", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    (:lite)
+    private function drawLock(dc as Dc, x as Numeric, y as Numeric) as Void {
     }
 
     // One data field, centred on (x, y)

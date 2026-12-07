@@ -43,6 +43,9 @@ module Settings {
     // marks, and the flashlight beams, which show the dial only where the hour and minute hands point
     var minuteMarks as Boolean = false;
     var flashlight as Boolean = false;
+    // Pro after its trial, until bought (source-pro/Pro.mc): the two Pro features are off, whatever
+    // their switches say. Set by the view at each update; always false in Lite.
+    var locked as Boolean = false;
 
     // Reads the settings from storage
     function load() as Void {

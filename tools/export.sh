@@ -43,4 +43,10 @@ if [ ! -x "$SDK/bin/monkeyc" ]; then
     exit 1
 fi
 
+# Pro's store package must not be in KiezelPay's test mode (free test purchases, 30-second trial)
+if [ "$APP" = MinimalismFacePro ] && grep -q '"TEST_MODE" => true' source-pro/kpay_config.mc; then
+    echo "KiezelPay is in test mode: set \"TEST_MODE\" => false in source-pro/kpay_config.mc first." >&2
+    exit 1
+fi
+
 "$SDK/bin/monkeyc" -e -r -f "$JUNGLE" -o "bin/$APP.iq" -y "$KEY" -w

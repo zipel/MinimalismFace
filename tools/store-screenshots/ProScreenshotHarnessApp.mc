@@ -32,16 +32,16 @@ function harnessClockTime() as HarnessClock {
     return new HarnessClock();
 }
 
+// :background as Pro has KiezelPay's background service (2026-12-07), though the harness never starts
+// it: kpay stays null, so the face is never locked here.
+(:background :typecheck(disableBackgroundCheck))
 class ScreenshotHarnessApp extends Application.AppBase {
     function initialize() {
         AppBase.initialize();
     }
 
-    function onStart(state as Dictionary?) as Void {
-        Settings.load();
-    }
-
     function getInitialView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] {
+        Settings.load();
         return [new HarnessView()];
     }
 }

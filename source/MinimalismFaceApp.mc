@@ -2,6 +2,9 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
+// Lite's app class. Pro has its own, in source-pro/ProApp.mc: it runs in KiezelPay's background
+// service too, which needs the Background permission Lite doesn't have.
+(:lite)
 class MinimalismFaceApp extends Application.AppBase {
 
     function initialize() {
