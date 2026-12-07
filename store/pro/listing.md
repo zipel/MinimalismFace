@@ -44,7 +44,7 @@ Settings
 Change the settings on the watch, from the face's settings in the watch face menu, or in the Connect IQ app on your phone. On the Approach S62, the vívoactive 3 models and the vívolife, the settings are only in the Connect IQ app.
 
 Buying Minimalism Face Pro
-After the 48-hour trial, the watch face shows a code: enter it at kzl.io/code to buy. Payment is handled by KiezelPay, and the purchase unlocks Minimalism Face Pro on that watch. The trial and the purchase are checked through your phone, so the watch needs to be connected to it to unlock. KiezelPay refunds purchases within 30 days; ask them through their helpdesk.
+After the 48-hour trial, the face keeps telling the time but goes back to the free look, with a small padlock and a code where the bottom data field goes: enter the code at kzl.io/code to buy. Payment is handled by KiezelPay, and the purchase unlocks Minimalism Face Pro on that watch. The trial and the purchase are checked through your phone, so the watch needs to be connected to it to unlock. KiezelPay refunds purchases within 30 days; ask them through their helpdesk.
 
 Good to know
 • Want to try the look first? The free Minimalism Face has the same dials and data fields, without the Flashlight and minute marks.
@@ -115,9 +115,10 @@ with its faint cone of light; 1 to 9 on the fēnix 8 AMOLED 47mm, 454 x 454; 10 
 
 ## Before submitting
 
-- [ ] KiezelPay wired in (`barrels/kpay/`, `clock-kpay.mc`, the `Background` and `Communications` permissions) with
-      the product's App id. Then re-check the "Buying" paragraph against what the face really shows while unpaid.
-- [ ] A test purchase in test mode, then test mode off in the uploaded build.
+- [x] KiezelPay wired in (2026-12-07): `source-pro/kpay/`, App id 37055665, the `Background` and `Communications`
+      permissions. After the trial the face shows the free look, a padlock and the code (seen in the simulator, test
+      mode); the "Buying" paragraph says so.
+- [ ] A test purchase in test mode, then `"TEST_MODE" => false` in `source-pro/kpay_config.mc` (export refuses otherwise).
 - [x] Privacy notice published at https://zipel.github.io/minimalismfacepro/privacy (2026-12-04), from
       `privacy.html` here: change both together.
 - [ ] The privacy notice still names everything KiezelPay sends, once it is wired in.
