@@ -4,6 +4,6 @@
 // 30-second trial, and a test purchase needs no payment.
 var KPAY_CONFIG as Toybox.Lang.Dictionary = {
   "APP_ID" => 37055665,
-  "TEST_MODE" => true,
+  "TEST_MODE" => false,
   "TRIAL_ENABLED" => true
 };

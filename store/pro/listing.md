@@ -120,10 +120,13 @@ with its faint cone of light; 1 to 9 on the fēnix 8 AMOLED 47mm, 454 x 454; 10 
       mode); the "Buying" paragraph says so.
 - [x] A test purchase in test mode (2026-12-07, simulator): code entered at kzl.io/code, and the next background
       check unlocked the face.
-- [ ] Then `"TEST_MODE" => false` in `source-pro/kpay_config.mc` (export refuses otherwise).
+- [x] Then `"TEST_MODE" => false` in `source-pro/kpay_config.mc` (export refuses otherwise), 2026-12-08. KiezelPay's
+      live server gave a new watch `trialDurationInSeconds` 172800, 48 hours (curl, 2026-12-08).
 - [x] Privacy notice published at https://zipel.github.io/minimalismfacepro/privacy (2026-12-04), from
       `privacy.html` here: change both together.
-- [ ] The privacy notice still names everything KiezelPay sends, once it is wired in.
-- [ ] Real-watch test on the fēnix 8 AMOLED 47mm, unpaid and paid.
-- [ ] `tools/export.sh --pro`: `bin/MinimalismFacePro.iq`, version 1.0.0.
+- [x] The privacy notice names everything KiezelPay sends: the watch's identifier, its model number and the
+      phone's IP address (2026-12-07).
+- [x] Real-watch test on the fēnix 8 AMOLED 47mm, unpaid and paid (owner, 2026-12-08, test mode). "Buy Pro now"
+      was checked in the simulator only.
+- [x] `tools/export.sh --pro`: `bin/MinimalismFacePro.iq`, version 1.0.0 (2026-12-08, live mode, 180 builds).
 - [ ] Upload with the text above, the cover, the hero and the screenshots in order; monetization Yes.
