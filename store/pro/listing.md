@@ -17,14 +17,14 @@ emoji: they have been reported to break submitting.
 ```text
 A minimal analog watch face where the hands light the dial. The hour and minute hands shine like two narrow beams, and only the part of the dial they point at shows; the rest stays dark. Glance at your watch and the time stands out at once, with nothing else competing for your eye.
 
-Minimalism Face Pro is the free Minimalism Face plus two things you won't find there: the Flashlight and minute marks.
+Minimalism Face Pro contains everything the free Minimalism Face Lite has to offer plus two things you won't find there: the Flashlight and the Minute marks features.
 
 Free for 48 hours, then a one-time purchase of $0.99 (+VAT) unlocks Minimalism Face Pro on your watch. No subscription.
 
 Flashlight
 • The hour and minute hands each light the dial 4 minutes either side of where they point: the marks, numbers and outline there show, everything else stays dark
 • When the hands meet, their beams join into one
-• On AMOLED watches, like the fēnix 8, Forerunner 965 or Venu 3, each beam also shows as a faint cone of light from the centre
+• On AMOLED watches, like the fēnix 8, Forerunner 965 or Venu 3, each beam also shows as a faint cone of light from the centre of the watch
 • The data fields always show, in or out of the beams
 • Turn it off for the full dial at any time
 
@@ -32,7 +32,7 @@ Minute marks
 • Small marks for every minute between the hour marks, with the Flashlight lighting only those in its beams
 • Marks that would touch a number are left out, so the numbers stay clear
 
-Everything from Minimalism Face
+Everything from Minimalism Face Lite
 • Five dials: outline and hour marks, the marks only, the marks with the numbers 12, 3, 6 and 9, all twelve numbers, or nothing at all
 • Four places for data fields, at the top, right, bottom and left: weekday and date, battery level, step count and heart rate, each in one place at a time or not at all
 • The battery number turns red at 10% or less
