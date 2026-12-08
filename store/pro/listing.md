@@ -1,6 +1,6 @@
 # Connect IQ Store listing: Minimalism Face Pro
 
-Text for the Pro store entry, a separate app from Minimalism Face (Lite, `../listing.md`), and the images it needs.
+Text for the Pro store entry, a separate app from Minimalism Face Lite (`../listing.md`), and the images it needs.
 Paid through KiezelPay (App id 37055665): free for 48 hours, then $0.99 (+VAT), one-time (owner, 2026-12-07; $1.99
 without a trial until then). If the price changes, change it in the
 description below and in KiezelPay's product.
@@ -17,7 +17,7 @@ emoji: they have been reported to break submitting.
 ```text
 A minimal analog watch face where the hands light the dial. The hour and minute hands shine like two narrow beams, and only the part of the dial they point at shows; the rest stays dark. Glance at your watch and the time stands out at once, with nothing else competing for your eye.
 
-Minimalism Face Pro contains everything the free Minimalism Face Lite has to offer plus two things you won't find there: the Flashlight and the Minute marks features.
+Minimalism Face Pro contains everything the free Minimalism Face Lite has to offer, plus two things you won't find there: the Flashlight and the Minute marks features.
 
 Free for 48 hours, then a one-time purchase of $0.99 (+VAT) unlocks Minimalism Face Pro on your watch. No subscription.
 
@@ -47,7 +47,7 @@ Buying Minimalism Face Pro
 After the 48-hour trial, the face keeps telling the time but goes back to the free look, with a small padlock and a code where the bottom data field goes: enter the code at kzl.io/code to buy. To buy during the trial, turn on "Buy Pro now" in the face's settings: the code shows within a few minutes, and the trial keeps going until you've paid. Payment is handled by KiezelPay, and the purchase unlocks Minimalism Face Pro on that watch. The trial and the purchase are checked through your phone, so the watch needs to be connected to it to unlock. KiezelPay refunds purchases within 30 days; ask them through their helpdesk.
 
 Good to know
-• Want to try the look first? The free Minimalism Face has the same dials and data fields, without the Flashlight and minute marks.
+• Want to try the look first? The free Minimalism Face Lite has the same dials and data fields, without the Flashlight and minute marks.
 • On the Instinct Crossover AMOLED, the watch's own hands tell the time; the face adds the dial, data fields and red seconds hand.
 • The face is in English; weekday names follow your watch's language.
 
@@ -76,7 +76,7 @@ Enjoy the light show on your wrist!
 ## Other form fields
 
 - Category: Watch Faces
-- Devices: the same watches as Minimalism Face (the store lists them from the upload)
+- Devices: the same watches as Minimalism Face Lite (the store lists them from the upload)
 - Languages: English (weekday names follow your watch's language)
 - Does your app collect user data? Yes: KiezelPay gets the watch's identifier. Privacy policy:
   https://zipel.github.io/minimalismfacepro/privacy
