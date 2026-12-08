@@ -6,6 +6,8 @@
 // the face is "locked": it keeps telling the time, but with the Pro features off (it looks like
 // the free Minimalism Face), and shows a padlock and the purchase code where the bottom data
 // field goes. KiezelPay's own example draws its dialog instead of the whole face; this doesn't.
+// "Buy Pro now" in the settings (2026-12-08) gets the purchase code during the trial, while the
+// trial's features keep working until it ends.
 import Toybox.Application;
 import Toybox.Background;
 import Toybox.Lang;
@@ -36,18 +38,45 @@ module Pro {
         }
     }
 
-    // Whether the trial is over and Pro isn't bought. False while KiezelPay hasn't answered yet.
-    function isLocked() as Boolean {
+    // Sets Settings.locked (the trial is over and Pro isn't bought: Pro's features off) and
+    // Settings.showCode (the padlock and purchase code in the bottom field's place: locked, or
+    // "Buy Pro now" chosen during the trial). Before KiezelPay's first answer, neither.
+    function update() as Void {
         var core = kpay;
         if (core == null) {
-            return false;
+            Settings.locked = false;
+            Settings.showCode = false;
+            return;
         }
         if (core.isLicensed()) {
             if (Storage.getValue(LOCKED_KEY) != null) {
                 Storage.deleteValue(LOCKED_KEY);
             }
-            return false;
+            if (Settings.buyPro) {
+                Settings.setBuyPro(false);
+            }
+            Settings.licensed = true;
+            Settings.locked = false;
+            Settings.showCode = false;
+            return;
         }
+        // "Buy Pro now": the next background check asks KiezelPay for a purchase code at once,
+        // and every check after it whether it's paid (the library writes this only once)
+        if (Settings.buyPro && !buying(core)) {
+            core.startPurchase();
+        }
+        Settings.locked = isLocked(core);
+        Settings.showCode = Settings.locked || buying(core);
+    }
+
+    // Whether "Buy Pro now" has started the purchase
+    function buying(core as KPay.Core) as Boolean {
+        var started = core.kpayStorage[KPayClock.KPAY_STARTED_PURCHASE];
+        return started instanceof Boolean ? started : false;
+    }
+
+    // Whether the trial is over and Pro isn't bought, remembered until it is
+    function isLocked(core as KPay.Core) as Boolean {
         var stored = Storage.getValue(LOCKED_KEY);
         if (stored instanceof Boolean && stored) {
             return true;
@@ -55,8 +84,13 @@ module Pro {
         var store = core.kpayStorage;
         var length = store[KPayClock.KPAY_TRIAL_LENGTH];
         var started = store[KPayClock.KPAY_INSTALL_MOMENT];
-        var over = core.hasPaymentCode();
-        if (!over && length != null && started != null) {
+        // A purchase code ends the trial, except one asked for with "Buy Pro now" during a trial
+        // KiezelPay had confirmed: that trial runs on to its end. Without a confirmed trial (as
+        // after a reinstall), the code locks the face, so a reinstall can't start a new trial.
+        var over = false;
+        if (core.hasPaymentCode() && (length == null || !buying(core))) {
+            over = true;
+        } else if (length != null && started != null) {
             over = (started as Number) + toNumber(length as Object) <= Time.now().value();
         }
         if (over) {

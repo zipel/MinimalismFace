@@ -110,7 +110,9 @@ module KPayClock {
               "platform" => "garmin",
               "device" => deviceSettings.partNumber,
               "test" => (kpayStorage[KPAY_CONFIG] as Dictionary)["TEST_MODE"],
-              "skiptrial" => !(kpayStorage[KPAY_CONFIG] as Dictionary)["TRIAL_ENABLED"],
+              // Minimalism Face: "Buy Pro now" (startPurchase) during the trial asks for a purchase code at once.
+              // KiezelPay's test server then answered "unlicensed" with a code, and kept to that (2026-12-08).
+              "skiptrial" => !(kpayStorage[KPAY_CONFIG] as Dictionary)["TRIAL_ENABLED"] || kpayStorage[KPAY_STARTED_PURCHASE] == true,
               "nocache" => now,
               "libv" => "ga_c_1.3.3",
               "partnumber" => deviceSettings.partNumber

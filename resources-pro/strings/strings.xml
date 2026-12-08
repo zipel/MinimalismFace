@@ -3,4 +3,6 @@
     <string id="AppName">Minimalism Face Pro</string>
     <string id="MinuteMarksTitle">Minute marks</string>
     <string id="FlashlightTitle">Flashlight</string>
+    <string id="BuyProTitle">Buy Pro now</string>
+    <string id="BuyProPrompt">Shows a purchase code on the face within about 5 minutes. Enter it at kzl.io/code. The trial keeps running until you've paid.</string>
 </strings>

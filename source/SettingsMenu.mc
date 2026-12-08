@@ -3,7 +3,7 @@ import Toybox.WatchUi;
 
 // The face's settings menu on the watch: an entry for each of the four data fields and "Dial", each
 // showing its current choice underneath (selecting one opens the list of its choices), a
-// "Seconds hand" switch, in Pro "Minute marks" and "Flashlight" switches, and, on AMOLED watches, a
+// "Seconds hand" switch, in Pro "Minute marks" and "Flashlight" switches and "Buy Pro now" until bought, and, on AMOLED watches, a
 // "Smooth seconds" switch. The phone's settings page has them in the same order.
 class SettingsMenu extends WatchUi.Menu2 {
 
@@ -22,6 +22,10 @@ class SettingsMenu extends WatchUi.Menu2 {
         }
         if (Rez.Strings has :FlashlightTitle) {
             addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.FlashlightTitle) as String, null, :flashlight, Settings.flashlight, null));
+        }
+        // Pro until bought: shows the purchase code during the trial (source-pro/Pro.mc)
+        if (Rez.Strings has :BuyProTitle && !Settings.licensed) {
+            addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.BuyProTitle) as String, null, :buyPro, Settings.buyPro, null));
         }
         // The setting's resources are only in AMOLED watches' builds (resources-amoled)
         if (Rez.Strings has :SmoothSecondsTitle) {
@@ -74,6 +78,10 @@ class SettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
         }
         if (id == :flashlight) {
             Settings.setFlashlight((item as WatchUi.ToggleMenuItem).isEnabled());
+            return;
+        }
+        if (id == :buyPro) {
+            Settings.setBuyPro((item as WatchUi.ToggleMenuItem).isEnabled());
             return;
         }
 

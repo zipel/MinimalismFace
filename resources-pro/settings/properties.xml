@@ -2,4 +2,6 @@
 <properties>
     <property id="MinuteMarks" type="boolean">true</property>
     <property id="Flashlight" type="boolean">true</property>
+    <!-- "Buy Pro now": shows the purchase code during the trial (source-pro/Pro.mc); set back to off once bought -->
+    <property id="BuyPro" type="boolean">false</property>
 </properties>

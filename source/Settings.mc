@@ -46,6 +46,12 @@ module Settings {
     // Pro after its trial, until bought (source-pro/Pro.mc): the two Pro features are off, whatever
     // their switches say. Set by the view at each update; always false in Lite.
     var locked as Boolean = false;
+    // Pro: the padlock and purchase code show in the bottom data field's place (source-pro/Pro.mc)
+    var showCode as Boolean = false;
+    // Pro: "Buy Pro now", chosen to buy during the trial; set back to off once bought
+    var buyPro as Boolean = false;
+    // Pro: bought (source-pro/Pro.mc), so the watch's menu leaves "Buy Pro now" out
+    var licensed as Boolean = false;
 
     // Reads the settings from storage
     function load() as Void {
@@ -68,6 +74,7 @@ module Settings {
     function loadPro() as Void {
         minuteMarks = readSwitch("MinuteMarks", true);
         flashlight = readSwitch("Flashlight", true);
+        buyPro = readSwitch("BuyPro", false);
     }
 
     (:lite)
@@ -120,6 +127,11 @@ module Settings {
     function setFlashlight(on as Boolean) as Void {
         flashlight = on;
         writeChoice("Flashlight", on);
+    }
+
+    function setBuyPro(on as Boolean) as Void {
+        buyPro = on;
+        writeChoice("BuyPro", on);
     }
 
     // Starts using the chosen data fields, without duplicates. Saves any that differ from the stored

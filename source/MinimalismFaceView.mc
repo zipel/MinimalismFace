@@ -495,7 +495,7 @@ class MinimalismFaceView extends WatchUi.WatchFace {
         var distance = radius * 0.47;
         drawField(dc, Settings.fields[Settings.LOCATION_TOP], cx, cy - distance);
         drawField(dc, Settings.fields[Settings.LOCATION_RIGHT], cx + distance, cy);
-        if (Settings.locked) {
+        if (Settings.showCode) {
             drawLock(dc, cx, cy + distance);
         } else {
             drawField(dc, Settings.fields[Settings.LOCATION_BOTTOM], cx, cy + distance);
@@ -503,17 +503,17 @@ class MinimalismFaceView extends WatchUi.WatchFace {
         drawField(dc, Settings.fields[Settings.LOCATION_LEFT], cx - distance, cy);
     }
 
-    // Pro: whether the trial is over and Pro isn't bought (source-pro/Pro.mc)
+    // Pro: whether the trial is over and Pro isn't bought, and whether to show the purchase code (source-pro/Pro.mc)
     (:pro)
     private function updateLock() as Void {
-        Settings.locked = Pro.isLocked();
+        Pro.update();
     }
 
     (:lite)
     private function updateLock() as Void {
     }
 
-    // Pro, locked: a padlock and the purchase code in the bottom data field's place, with where to
+    // Pro, locked or buying: a padlock and the purchase code in the bottom data field's place, with where to
     // enter the code below. The padlock pulses, dark and bright red each second, while the watch is
     // awake (a watch face updates each second then, once a minute otherwise).
     (:pro)

@@ -44,7 +44,7 @@ Settings
 Change the settings on the watch, from the face's settings in the watch face menu, or in the Connect IQ app on your phone. On the Approach S62, the vívoactive 3 models and the vívolife, the settings are only in the Connect IQ app.
 
 Buying Minimalism Face Pro
-After the 48-hour trial, the face keeps telling the time but goes back to the free look, with a small padlock and a code where the bottom data field goes: enter the code at kzl.io/code to buy. Payment is handled by KiezelPay, and the purchase unlocks Minimalism Face Pro on that watch. The trial and the purchase are checked through your phone, so the watch needs to be connected to it to unlock. KiezelPay refunds purchases within 30 days; ask them through their helpdesk.
+After the 48-hour trial, the face keeps telling the time but goes back to the free look, with a small padlock and a code where the bottom data field goes: enter the code at kzl.io/code to buy. To buy during the trial, turn on "Buy Pro now" in the face's settings: the code shows within a few minutes, and the trial keeps going until you've paid. Payment is handled by KiezelPay, and the purchase unlocks Minimalism Face Pro on that watch. The trial and the purchase are checked through your phone, so the watch needs to be connected to it to unlock. KiezelPay refunds purchases within 30 days; ask them through their helpdesk.
 
 Good to know
 • Want to try the look first? The free Minimalism Face has the same dials and data fields, without the Flashlight and minute marks.
