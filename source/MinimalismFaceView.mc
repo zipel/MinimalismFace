@@ -522,25 +522,34 @@ class MinimalismFaceView extends WatchUi.WatchFace {
         var font = Graphics.FONT_TINY;
         var fontHeight = dc.getFontHeight(font);
         var size = rounded(fontHeight * 0.62);
-        var width = rounded(size * 0.8);
+        // All in whole pixels around one middle column, so the shackle and keyhole sit exactly centred on the
+        // body (2026-12-09: rounding each part on its own left the shackle up to a pixel off): an odd body
+        // width and pen, legs as rectangles mirrored about the middle column, whose centre drawArc uses too.
+        var half = rounded(size * 0.4);
+        var width = half * 2 + 1;
         var lineY = y - fontHeight * 0.3;
         var left = drawTextAfterIcon(dc, x, lineY, code != null ? code : "Unlock Pro", width);
 
         var bright = !_isAwake || System.getClockTime().sec % 2 == 0;
         dc.setColor(bright ? Graphics.COLOR_RED : 0xAA0000, Graphics.COLOR_TRANSPARENT);
-        var top = lineY - size / 2.0;
-        var radius = size * 0.28;
-        var shackleBottom = top + radius + size * 0.12;
-        var bodyTop = rounded(shackleBottom);
-        var middle = left + width / 2.0;
-        var pen = size * 0.12 < 2 ? 2 : rounded(size * 0.12);
+        var middle = left + half;
+        var top = rounded(lineY - size / 2.0);
+        var pen = rounded(size * 0.12) | 1;
+        var penHalf = pen / 2;
+        var radius = rounded(width * 0.3);
+        var arcY = top + radius + penHalf;
+        var bodyTop = arcY + rounded(size * 0.12);
+        var bodyHeight = top + size - bodyTop;
         dc.setPenWidth(pen);
-        dc.drawArc(rounded(middle), rounded(top + radius), rounded(radius), Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
-        dc.drawLine(rounded(middle - radius), rounded(top + radius), rounded(middle - radius), bodyTop);
-        dc.drawLine(rounded(middle + radius), rounded(top + radius), rounded(middle + radius), bodyTop);
-        dc.fillRoundedRectangle(left, bodyTop, width, rounded(top + size) - bodyTop, 2);
+        dc.drawArc(middle, arcY, radius, Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
+        dc.fillRectangle(middle - radius - penHalf, arcY, pen, bodyTop - arcY + 1);
+        dc.fillRectangle(middle + radius - penHalf, arcY, pen, bodyTop - arcY + 1);
+        dc.fillRoundedRectangle(left, bodyTop, width, bodyHeight, 2);
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(rounded(middle), rounded((bodyTop + top + size) / 2.0), size < 20 ? 1 : 2);
+        var hole = size < 20 ? 1 : 2;
+        var holeY = bodyTop + rounded(bodyHeight * 0.4);
+        dc.fillCircle(middle, holeY, hole);
+        dc.fillRectangle(middle - hole / 2, holeY, (hole / 2) * 2 + 1, rounded(bodyHeight * 0.3));
 
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, lineY + fontHeight * 0.8, Graphics.FONT_XTINY, "kzl.io/code", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
