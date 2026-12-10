@@ -24,6 +24,8 @@ No clutter: just the time, plus the data fields you want.
 
 On the Instinct Crossover AMOLED, the watch's own hands tell the time; the face adds the hour marks, data fields and red seconds hand.
 
+Want more features? If you'd like to support the development, consider purchasing Minimalism Face Pro: https://apps.garmin.com/apps/674a3538-d6bc-479a-9c61-2aaba35ab485
+
 Enjoying this watch face? You can support its development with a donation: https://www.paypal.com/donate/?hosted_button_id=6XDD7G3PEFF4Y
 
 ## What's new

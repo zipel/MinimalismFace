@@ -2,7 +2,8 @@
 
 Text for the Pro store entry, a separate app from Minimalism Face Lite (`../listing.md`), and the images it needs.
 Paid through KiezelPay (App id 37055665): free for 48 hours, then $0.99 (+VAT), one-time (owner, 2026-12-07; $1.99
-without a trial until then). If the price changes, change it in the
+without a trial until then). Store page:
+https://apps.garmin.com/apps/674a3538-d6bc-479a-9c61-2aaba35ab485 (approved 2026-12-09). If the price changes, change it in the
 description below and in KiezelPay's product.
 
 ## App name
