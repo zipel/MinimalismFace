@@ -130,6 +130,6 @@ with its faint cone of light; 1 to 9 on the fēnix 8 AMOLED 47mm, 454 x 454; 10 
       phone's IP address (2026-12-07).
 - [x] Real-watch test on the fēnix 8 AMOLED 47mm, unpaid and paid (owner, 2026-12-08, test mode). "Buy Pro now"
       was checked in the simulator only.
-- [x] `tools/export.sh --pro`: `bin/MinimalismFacePro.iq`, version 1.0.0 (2026-12-08, live mode, 180 builds).
+- [x] `tools/export.sh --pro`: `bin/MinimalismFacePro.iq`, version 1.0.0 (2026-12-08), 1.0.1 (2026-12-09), live mode, 180 builds.
 - [x] Upload with the text above, the cover, the hero and the screenshots in order; monetization Yes. Uploaded as
-      1.0.0 on 2026-12-08, pending review.
+      1.0.0 on 2026-12-08, approved 2026-12-09; then 1.0.1.
