@@ -72,9 +72,16 @@ Enjoy the light show on your wrist!
 
 ## What's new
 
-1.0.1: Bug fix.
+1.1.0:
+- Minute marks and Flashlight are marked Pro in the settings.
+- The Dial choice Numbers only is now called All numbers.
+- Buy Pro now shows your purchase code within a few minutes (with your phone connected).
 
-1.0.0: First release.
+1.0.1:
+- Bug fix
+
+1.0.0:
+- First release
 
 ## Other form fields
 

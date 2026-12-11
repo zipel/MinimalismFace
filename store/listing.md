@@ -30,6 +30,8 @@ Enjoying this watch face? You can support its development with a donation: https
 
 ## What's new
 
+1.6.0: The face is now called Minimalism Face Lite on your watch as well, the same name as in the store. The Dial choice Numbers only is now called All numbers. Your settings carry over.
+
 1.5.0: Two new Dial choices: the hour marks with the numbers 12, 3, 6 and 9 replacing four of them, or all twelve numbers. The step count is more minimal: from 1,000 steps on it shows whole thousands, like 1K, 6K or 12K.
 
 1.4.0: Two new data fields, step count and heart rate, and two new locations. Top, right, bottom and left each have their own setting to pick what they show, or nothing. Your current date and battery layout carries over.
