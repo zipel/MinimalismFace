@@ -38,7 +38,7 @@
         },
         {
             "label": "Export for Connect IQ Store (Lite)",
-            "detail": "Builds bin/MinimalismFace.iq, the file to upload to the Connect IQ Store",
+            "detail": "Builds bin/MinimalismFaceLite.iq, the file to upload to the Connect IQ Store",
             "type": "shell",
             "command": "./tools/export.sh",
             "args": [

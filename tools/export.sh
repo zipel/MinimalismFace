@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the package to upload to the Connect IQ Store: bin/MinimalismFace.iq (Lite), or
+# Builds the package to upload to the Connect IQ Store: bin/MinimalismFaceLite.iq (Lite), or
 # bin/MinimalismFacePro.iq with --pro. The two are separate store entries.
 #
 # Usage: tools/export.sh [--pro] [developer-key]
@@ -10,7 +10,7 @@
 # The SDK is the one in $CONNECTIQ_SDK, or else the one selected in the SDK Manager.
 
 JUNGLE="monkey.jungle;common.jungle"
-APP=MinimalismFace
+APP=MinimalismFaceLite
 if [ "$1" = "--pro" ]; then
     JUNGLE="pro.jungle;common.jungle"
     APP=MinimalismFacePro

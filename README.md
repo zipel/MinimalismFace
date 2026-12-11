@@ -44,7 +44,7 @@ Run in VS Code (recommended)
 VS Code Tasks
 - The tasks run the scripts above and sign with the developer key set in the Monkey C extension (`monkeyC.developerKeyPath`), or with `../developer_key` when that setting is empty.
 - `Tasks: Run Task` → `Build & Run Simulator (Lite)` or `(Pro)`: pick the watch from the list (type part of its id, e.g. `fenix847`), and the face opens in the simulator on that watch. The list comes from the Monkey C extension. The task keeps running while the face is open; running it again stops that run, asks for the watch again and shows your latest code.
-- `Tasks: Run Task` → `Export for Connect IQ Store (Lite)` or `(Pro)`: builds `bin/MinimalismFace.iq` or `bin/MinimalismFacePro.iq`, the file to upload.
+- `Tasks: Run Task` → `Export for Connect IQ Store (Lite)` or `(Pro)`: builds `bin/MinimalismFaceLite.iq` or `bin/MinimalismFacePro.iq`, the file to upload.
 
 Files added to help:
 - `.vscode/tasks.json` — the tasks above.
