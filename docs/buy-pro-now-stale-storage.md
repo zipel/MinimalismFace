@@ -22,3 +22,14 @@
   sees the flag), but after a restart, or once the trial's time is up, it asks every 5 minutes.
 - Trial end and payment after the trial don't depend on a foreground write reaching the background, which is why
   the real-watch test of 2026-12-08 (test mode, trial ran out) worked.
+
+## Fix (2026-12-11, not released yet)
+- The background service (`KPayBackgroundServiceDelegate.startedPurchase()` in `source-pro/kpay/KPayClock.mc`)
+  counts the purchase as started when the Storage flag or the `BuyPro` setting (`Application.Properties`) says so,
+  for both whether to ask KiezelPay during the trial and for `skiptrial`.
+- A change on the phone reaches the watch as a settings update; whether the background sees a change made in the
+  watch's own menu (`Properties.setValue` from the face) without a restart is what the real-watch test has to show.
+- Test build: live mode under a throwaway app id (`MF Pro Test`, `bin/MFProTest.prg`, fēnix 8 47mm), as KiezelPay's
+  test mode gives a 30-second trial, after which the background asks KiezelPay anyway and the bug can't show. It
+  adds a trial and a code to the live dashboard's counts. Sideloaded apps' settings can't be changed in the phone app,
+  so it tests the watch-menu path only.

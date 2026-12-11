@@ -1,8 +1,8 @@
 // KiezelPay's Garmin library 2.0.0 (2023-03-06) for watch faces: content/source/clock-kpay.mc from
 // barrels/kpay/kpay-clock.barrel (KiezelPay's watch-face download for Minimalism Face Pro, 2026-12-07),
 // copied here because the barrel doesn't pass -l 3, as Dog Clicker, MicMemo Pro and Sauna Loop did with
-// the app library. Changes, each marked "Minimalism Face": typed for -l 3, and drawDialog removed with
-// its strings (the face draws its own padlock and code, see source-pro/Pro.mc). To update, diff a new
+// the app library. Changes, each marked "Minimalism Face": typed for -l 3, the background also reading the
+// "Buy Pro now" setting (startedPurchase), and drawDialog removed with its strings (the face draws its own padlock and code, see source-pro/Pro.mc). To update, diff a new
 // barrel's clock-kpay.mc against the old one and reapply the marked changes.
 using Toybox.System;
 using Toybox.Time;
@@ -73,7 +73,7 @@ module KPayClock {
           try {
             //System.println("kpay - attemptFetch");
             now = new Time.Moment(Time.now().value()).value();
-            if (kpayStorage[KPAY_STARTED_PURCHASE] == true) {
+            if (startedPurchase()) {
               fetchStatus();
             } else {
               if ((kpayStorage[KPAY_CONFIG] as Dictionary)["TRIAL_ENABLED"]) {
@@ -100,6 +100,20 @@ module KPayClock {
         }
       }
 
+      // Minimalism Face (2026-12-11): whether "Buy Pro now" started the purchase. On a real watch the background
+      // can read Storage as it was when the face last started (forum; a fēnix 8 and a Venu 3 showed no code for
+      // hours until the face restarted), so it also reads the setting itself (docs/buy-pro-now-stale-storage.md).
+      function startedPurchase() as Boolean {
+        if (kpayStorage[KPAY_STARTED_PURCHASE] == true) {
+          return true;
+        }
+        try {
+          return Application.Properties.getValue("BuyPro") == true;
+        } catch (e) {
+          return false;
+        }
+      }
+
       function fetchStatus() as Void {
         try {
           if (kpayStorage[KPAY_IS_LICENSED] != true || now - kpayStorage[KPAY_LAST_FETCH_STATUS] > kpayStorage[KPAY_VALIDITYPERIOD_IN_DAYS] * 24 * 60 * 60) {
@@ -112,7 +126,7 @@ module KPayClock {
               "test" => (kpayStorage[KPAY_CONFIG] as Dictionary)["TEST_MODE"],
               // Minimalism Face: "Buy Pro now" (startPurchase) during the trial asks for a purchase code at once.
               // KiezelPay's test server then answered "unlicensed" with a code, and kept to that (2026-12-08).
-              "skiptrial" => !(kpayStorage[KPAY_CONFIG] as Dictionary)["TRIAL_ENABLED"] || kpayStorage[KPAY_STARTED_PURCHASE] == true,
+              "skiptrial" => !(kpayStorage[KPAY_CONFIG] as Dictionary)["TRIAL_ENABLED"] || startedPurchase(),
               "nocache" => now,
               "libv" => "ga_c_1.3.3",
               "partnumber" => deviceSettings.partNumber
