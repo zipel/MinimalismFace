@@ -49,7 +49,7 @@ class ScreenshotHarnessApp extends Application.AppBase {
 class HarnessView extends MinimalismFaceView {
     // [name, top, right, bottom, left, dial, seconds hand, minute marks, flashlight, hour, minute, second]
     // Fields: 1 date, 2 battery, 3 steps, 4 heart rate. Dial: 0 outline and marks, 1 marks only,
-    // 3 marks and numbers, 4 numbers only.
+    // 3 marks and numbers, 4 all numbers.
     private const SHOTS = [
         ["classic", 0, 0, 1, 0, 0, true, true, true, 10, 9, 37],
         ["six-oclock", 1, 4, 2, 3, 3, true, true, true, 6, 0, 44],

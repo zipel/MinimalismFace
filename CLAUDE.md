@@ -26,8 +26,8 @@ A minimal analog Garmin Connect IQ watch face, written in Monkey C. It runs on a
 - `README.md` (user docs) and `store/listing.md` (store text) describe every setting. Update both when a feature changes, and add a line to "What's new" in the listing for each release.
 
 ## Settings and design decisions
-- Dial values: 0 outline and marks, 1 marks only, 2 none, 3 marks and numbers, 4 numbers only. The menu and phone list show them in the order 0, 1, 3, 4, 2. Stored values never change meaning: add new choices at the end and reorder only the lists.
-- With marks and numbers, 12, 3, 6 and 9 replace their marks. Numbers only shows all twelve numbers and never the outline. Number positions are computed once and cached (`_hourNumbers`).
+- Dial values: 0 outline and marks, 1 marks only, 2 none, 3 marks and numbers, 4 all numbers ("Numbers only" until 2026-12-11; with Pro's minute marks it wasn't numbers only). The menu and phone list show them in the order 0, 1, 3, 4, 2. Stored values never change meaning: add new choices at the end and reorder only the lists.
+- With marks and numbers, 12, 3, 6 and 9 replace their marks. All numbers shows all twelve numbers and never the outline. Number positions are computed once and cached (`_hourNumbers`).
 - Four data field places (top, right, bottom, left), each showing one of date, battery, steps or heart rate, or nothing. A field shows in one place at a time: picking one that's already shown elsewhere swaps the two places (`withoutDuplicates` in `Settings.mc`). Test it with several changes at once, not only single changes. All four sit at 47% of the radius.
 - Steps read as the number up to 999, then whole thousands rounded down (1K, 6K, 12K). This keeps the field narrow enough for the small screens.
 - The heart icon is one outline polygon, cached after the first draw so the face stays within the frame budget. Watch the frame budget when adding drawing work: Smooth seconds on the slowest AMOLED watches is the tight case.

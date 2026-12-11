@@ -160,7 +160,7 @@ function fieldLabel(field as Settings.Field) as String {
 }
 
 // What the menus show for a dial choice: "Outline and marks", "Marks only", "Marks and numbers",
-// "Numbers only" or "None"
+// "All numbers" or "None"
 function dialLabel(dial as Settings.Dial) as String {
     if (dial == Settings.DIAL_MARKS_ONLY) {
         return WatchUi.loadResource(Rez.Strings.DialMarksOnly) as String;

@@ -16,7 +16,7 @@
     <string id="DialOutlineAndMarks">Outline and marks</string>
     <string id="DialMarksOnly">Marks only</string>
     <string id="DialMarksAndNumbers">Marks and numbers</string>
-    <string id="DialNumbersOnly">Numbers only</string>
+    <string id="DialNumbersOnly">All numbers</string>
     <string id="DialNone">None</string>
     <string id="SecondsTitle">Seconds hand</string>
 </strings>

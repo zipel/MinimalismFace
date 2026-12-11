@@ -107,13 +107,13 @@ with its faint cone of light; 1 to 9 on the fēnix 8 AMOLED 47mm, 454 x 454; 10 
 
 1. `minimalismpro-1-classic.png`: 10:09, outline and marks with minute marks, date at the bottom
 2. `minimalismpro-2-six-oclock.png`: 6:00, marks and numbers: only 57 to 04 and 26 to 34 lit, four data fields
-3. `minimalismpro-3-numbers.png`: 7:52, numbers only, the 7 cut by the beam's edge
+3. `minimalismpro-3-numbers.png`: 7:52, all numbers, the 7 cut by the beam's edge
 4. `minimalismpro-4-hands-together.png`: 3:16, both hands on one spot, their beams joined
 5. `minimalismpro-5-marks-only.png`: 1:38, marks only, steps and battery
 6. `minimalismpro-6-no-minute-marks.png`: 4:47, outline and hour marks without minute marks
 7. `minimalismpro-7-heart-rate.png`: 11:20, marks and numbers, heart rate and date
 8. `minimalismpro-8-no-seconds.png`: 8:24, seconds hand off
-9. `minimalismpro-9-numbers-together.png`: 2:10, numbers only, hands together on the 2
+9. `minimalismpro-9-numbers-together.png`: 2:10, all numbers, hands together on the 2
 10. `minimalismpro-10-venu-x1.png`: Venu X1, 10:09, the beams along the rectangular screen's edge
 
 ## Before submitting
