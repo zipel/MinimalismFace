@@ -7,7 +7,7 @@
 // the free Minimalism Face), and shows a padlock and the purchase code where the bottom data
 // field goes. KiezelPay's own example draws its dialog instead of the whole face; this doesn't.
 // "Buy Pro now" in the settings (2026-12-08) gets the purchase code during the trial, while the
-// trial's features keep working until it ends.
+// trial's features keep working until it ends. Turned off again, it hides the code (2026-12-11).
 import Toybox.Application;
 import Toybox.Background;
 import Toybox.Lang;
@@ -66,7 +66,10 @@ module Pro {
             core.startPurchase();
         }
         Settings.locked = isLocked(core);
-        Settings.showCode = Settings.locked || buying(core);
+        // Turning "Buy Pro now" off again hides the code, and the trial goes on to its end (owner, 2026-12-11).
+        // The purchase stays started for KiezelPay, so the background still sees a payment, and a code won't
+        // end the trial early (isLocked).
+        Settings.showCode = Settings.locked || Settings.buyPro;
     }
 
     // Whether "Buy Pro now" has started the purchase
