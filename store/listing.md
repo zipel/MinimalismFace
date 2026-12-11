@@ -4,7 +4,7 @@ Text for the Connect IQ Store submission form, and the images it needs.
 
 ## App name
 
-Minimalism Face Lite (in the store since 2026-12-08, to point to Pro; the watch still says Minimalism Face)
+Minimalism Face Lite (in the store since 2026-12-08, to point to Pro; on the watch too from the next release, 2026-12-11)
 
 ## Description
 
