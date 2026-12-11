@@ -16,12 +16,12 @@ class SettingsMenu extends WatchUi.Menu2 {
         }
         addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.DialTitle) as String, dialLabel(Settings.dial), :dial, null));
         addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.SecondsTitle) as String, null, :seconds, Settings.secondsHand, null));
-        // These settings' resources are only in Pro's builds (resources-pro)
+        // These settings' resources are only in Pro's builds (resources-pro); "Pro" under each marks it as Pro's
         if (Rez.Strings has :MinuteMarksTitle) {
-            addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.MinuteMarksTitle) as String, null, :minuteMarks, Settings.minuteMarks, null));
+            addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.MinuteMarksTitle) as String, proLabel(), :minuteMarks, Settings.minuteMarks, null));
         }
         if (Rez.Strings has :FlashlightTitle) {
-            addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.FlashlightTitle) as String, null, :flashlight, Settings.flashlight, null));
+            addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.FlashlightTitle) as String, proLabel(), :flashlight, Settings.flashlight, null));
         }
         // The setting's resources are only in AMOLED watches' builds (resources-amoled)
         if (Rez.Strings has :SmoothSecondsTitle) {
@@ -31,6 +31,11 @@ class SettingsMenu extends WatchUi.Menu2 {
         if (Rez.Strings has :BuyProTitle && !Settings.licensed) {
             addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.BuyProTitle) as String, null, :buyPro, Settings.buyPro, null));
         }
+    }
+
+    // "Pro" under a Pro-only feature's switch (2026-12-11), in Pro's builds only
+    private function proLabel() as String? {
+        return Rez.Strings has :ProLabel ? WatchUi.loadResource(Rez.Strings.ProLabel) as String : null;
     }
 
     // Shows the current choices again (one choice can move another)

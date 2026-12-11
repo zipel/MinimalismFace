@@ -1,9 +1,9 @@
-<!-- Pro's switches on the face's settings page in the Connect IQ app on the phone, after Seconds hand -->
+<!-- Pro's switches on the face's settings page in the Connect IQ app on the phone, after Seconds hand, titled with (Pro); on by default (properties.xml) -->
 <settings>
-    <setting propertyKey="@Properties.MinuteMarks" title="@Strings.MinuteMarksTitle">
+    <setting propertyKey="@Properties.MinuteMarks" title="@Strings.MinuteMarksPhoneTitle">
         <settingConfig type="boolean" />
     </setting>
-    <setting propertyKey="@Properties.Flashlight" title="@Strings.FlashlightTitle">
+    <setting propertyKey="@Properties.Flashlight" title="@Strings.FlashlightPhoneTitle">
         <settingConfig type="boolean" />
     </setting>
 </settings>

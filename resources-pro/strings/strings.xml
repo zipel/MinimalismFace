@@ -3,6 +3,10 @@
     <string id="AppName">Minimalism Face Pro</string>
     <string id="MinuteMarksTitle">Minute marks</string>
     <string id="FlashlightTitle">Flashlight</string>
+    <!-- The Pro label (2026-12-11): on the phone in the setting's title, on the watch under it. Every Pro-only feature setting gets it. -->
+    <string id="MinuteMarksPhoneTitle">Minute marks (Pro)</string>
+    <string id="FlashlightPhoneTitle">Flashlight (Pro)</string>
+    <string id="ProLabel">Pro</string>
     <string id="BuyProTitle">Buy Pro now</string>
     <string id="BuyProPrompt">Shows a purchase code on the face within about 5 minutes. Enter it at kzl.io/code. The trial keeps running until you've paid, and turning this off hides the code again.</string>
 </strings>
