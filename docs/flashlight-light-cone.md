@@ -19,7 +19,7 @@ The owner's pick: the cone at 4 minutes either side, in one grey, 0x181818 (the 
 - The awake face is cleared to 0x181818 instead of black. `hideOutsideBeams` already paints black sectors everywhere
   outside the beams, so the grey that's left is exactly the two cones, with no extra drawing per frame. Asleep,
   the always-on face is still drawn on black.
-- Only on AMOLED screens: the screen sizes `common.jungle` gives the Smooth seconds setting, checked with
+- Only on AMOLED screens: the screen sizes `monkey.jungle` and `pro.jungle` give the Smooth seconds setting, checked with
   `Rez.Strings has :SmoothSecondsTitle`. MIP screens have 64 colours (each channel 0x00, 0x55, 0xAA or 0xFF), so
   0x181818 would come out black there; they, and the Venu Sq's LCD, keep the black background and get only the
   wider beams.

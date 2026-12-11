@@ -3,7 +3,20 @@
 # Pro has its own store entry, so its own manifest and app id (manifest-pro.xml, the same watches
 # as manifest.xml). It compiles source/ and source-pro/, keeps code marked (:pro) and drops code
 # marked (:lite). resources-pro/ comes after resources/ and overrides it (the app name).
+# resources-pro-buy/ (the "Buy Pro now" switch) comes last, so the phone lists it last (2026-12-11).
 project.manifest = manifest-pro.xml
 base.sourcePath = source;source-pro
-base.resourcePath = resources;resources-pro
+base.resourcePath = resources;resources-pro;resources-pro-buy
 base.excludeAnnotations = lite
+
+# The Smooth seconds setting redraws the whole face many times a second, so only AMOLED watches get
+# it (resources-amoled). Every watch with these screen sizes is AMOLED, and none of the others is;
+# an AMOLED watch with a new screen size needs a line here and in monkey.jungle. These lines list
+# the folders in full, rather than add to the default, so resources-pro-buy stays last.
+rectangle-320x360.resourcePath = resources;resources-pro;resources-amoled;resources-pro-buy
+rectangle-448x486.resourcePath = resources;resources-pro;resources-amoled;resources-pro-buy
+round-360x360.resourcePath = resources;resources-pro;resources-amoled;resources-pro-buy
+round-390x390.resourcePath = resources;resources-pro;resources-amoled;resources-pro-buy
+round-416x416.resourcePath = resources;resources-pro;resources-amoled;resources-pro-buy
+round-454x454.resourcePath = resources;resources-pro;resources-amoled;resources-pro-buy
+round-466x466.resourcePath = resources;resources-pro;resources-amoled;resources-pro-buy

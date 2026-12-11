@@ -61,7 +61,7 @@ Files of interest
 - `source/Settings.mc` — the settings (which data field goes where, what the dial shows, and the seconds hand and its sweep), stored as app properties.
 - `source/SettingsMenu.mc` — the settings menu on the watch.
 - `resources/settings/` — the same settings for the Connect IQ app on the phone.
-- `resources-amoled/` — the Smooth seconds setting, which only AMOLED watches get; `common.jungle` adds this folder for their screen sizes.
+- `resources-amoled/` — the Smooth seconds setting, which only AMOLED watches get; `monkey.jungle` and `pro.jungle` add this folder for their screen sizes. `resources-pro-buy/` — Pro's "Buy Pro now" switch, kept last on the phone.
 - `manifest.xml` — app manifest (targets Garmin's colour-screen watches from 2019 onward; not the black-and-white Instinct models and Descent G1, or the Forerunner 45 and Swim 2).
 - `common.jungle` and `personality/` — the launcher icon's size on older watches whose Garmin profile doesn't give one.
 - `source-pro/`, `resources-pro/` and `manifest-pro.xml` — what only Pro has: its name and its two settings. The drawing for them is in `source/MinimalismFaceView.mc`, marked `(:pro)`. `source-pro/kpay/` — KiezelPay's library for watch faces (2.0.0, from `barrels/kpay/kpay-clock.barrel`), for Pro's purchase: free for 48 hours, then the face turns into the free look with a padlock and the purchase code until it's bought.

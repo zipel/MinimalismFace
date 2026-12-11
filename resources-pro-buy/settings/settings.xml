@@ -1,0 +1,5 @@
+<settings>
+    <setting propertyKey="@Properties.BuyPro" title="@Strings.BuyProTitle" prompt="@Strings.BuyProPrompt">
+        <settingConfig type="boolean" />
+    </setting>
+</settings>
