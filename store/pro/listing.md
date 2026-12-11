@@ -25,7 +25,7 @@ Free for 48 hours, then a one-time purchase of $0.99 (+VAT) unlocks Minimalism F
 Flashlight
 • The hour and minute hands each light the dial 4 minutes either side of where they point: the marks, numbers and outline there show, everything else stays dark
 • When the hands meet, their beams join into one
-• On AMOLED watches, like the fēnix 8, Forerunner 965 or Venu 3, each beam also shows as a faint cone of light from the centre of the watch
+• On AMOLED watches each beam also shows as a faint cone of light from the centre of the watch
 • The data fields always show, in or out of the beams
 • Turn it off for the full dial at any time
 
