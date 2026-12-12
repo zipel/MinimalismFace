@@ -72,6 +72,9 @@ Enjoy the light show on your wrist!
 
 ## What's new
 
+1.1.2:
+- Bug fixes and improvements to Buy Pro
+
 1.1.1:
 - Buy Pro no longer shows in the watch's settings once Pro is bought
 
