@@ -72,10 +72,13 @@ Enjoy the light show on your wrist!
 
 ## What's new
 
+1.1.1:
+- Buy Pro no longer shows in the watch's settings once Pro is bought
+
 1.1.0:
-- Minute marks and Flashlight are marked Pro in the settings.
-- The Dial choice Numbers only is now called All numbers.
-- Buy Pro now shows your purchase code within a few minutes (with your phone connected).
+- Minute marks and Flashlight are marked Pro in the settings
+- The Dial choice Numbers only is now called All numbers
+- Buy Pro now shows your purchase code within a few minutes (with your phone connected)
 
 1.0.1:
 - Bug fix
