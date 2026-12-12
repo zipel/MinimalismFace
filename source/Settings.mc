@@ -75,6 +75,23 @@ module Settings {
         minuteMarks = readSwitch("MinuteMarks", true);
         flashlight = readSwitch("Flashlight", true);
         buyPro = readSwitch("BuyPro", false);
+        // Read KiezelPay's saved answer here too: on a watch the settings menu can open before the face has
+        // drawn (and run Pro.update), and then it showed "Buy Pro now" on a watch that had bought Pro (2026-12-12)
+        licensed = licensed || storedLicensed();
+    }
+
+    // Whether KiezelPay's last answer, saved in Storage, was "licensed"
+    (:pro)
+    function storedLicensed() as Boolean {
+        try {
+            var store = Application.Storage.getValue("kpay_storage");
+            if (store instanceof Array && store.size() > KPayClock.KPAY_IS_LICENSED) {
+                var value = store[KPayClock.KPAY_IS_LICENSED];
+                return value instanceof Boolean && value;
+            }
+        } catch (e instanceof Lang.Exception) {
+        }
+        return false;
     }
 
     (:lite)

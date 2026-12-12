@@ -8,5 +8,5 @@
     <string id="FlashlightPhoneTitle">Flashlight (Pro)</string>
     <string id="ProLabel">Pro</string>
     <string id="BuyProTitle">Buy Pro now</string>
-    <string id="BuyProPrompt">Shows a purchase code on the face within about 5 minutes. Enter it at kzl.io/code. The trial keeps running until you've paid, and turning this off hides the code again.</string>
+    <string id="BuyProPrompt">Shows a purchase code on the face within about 5 minutes. Enter it at kzl.io/code. The trial keeps running until you've paid, and turning this off hides the code again. If Pro is already bought on this watch, it turns itself off.</string>
 </strings>
