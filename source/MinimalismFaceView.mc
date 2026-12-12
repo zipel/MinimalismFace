@@ -514,8 +514,8 @@ class MinimalismFaceView extends WatchUi.WatchFace {
     }
 
     // Pro, locked or buying: a padlock and the purchase code in the bottom data field's place, with where to
-    // enter the code below. The padlock pulses, dark and bright red each second, while the watch is
-    // awake (a watch face updates each second then, once a minute otherwise).
+    // enter the code below, or why there's no code yet (Pro.statusLine). The padlock pulses, dark and bright
+    // red each second, while the watch is awake (a watch face updates each second then, once a minute otherwise).
     (:pro)
     private function drawLock(dc as Dc, x as Numeric, y as Numeric) as Void {
         var code = Pro.paymentCode();
@@ -552,7 +552,7 @@ class MinimalismFaceView extends WatchUi.WatchFace {
         dc.fillRectangle(middle - hole / 2, holeY, (hole / 2) * 2 + 1, rounded(bodyHeight * 0.3));
 
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, lineY + fontHeight * 0.8, Graphics.FONT_XTINY, "kzl.io/code", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(x, lineY + fontHeight * 0.8, Graphics.FONT_XTINY, Pro.statusLine(), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     (:lite)

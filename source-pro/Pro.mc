@@ -8,6 +8,7 @@
 // field goes. KiezelPay's own example draws its dialog instead of the whole face; this doesn't.
 // "Buy Pro now" in the settings (2026-12-08) gets the purchase code during the trial, while the
 // trial's features keep working until it ends. Turned off again, it hides the code (2026-12-11).
+// Until a code comes, the line under "Unlock Pro" says why (statusLine, 2026-12-12).
 import Toybox.Application;
 import Toybox.Background;
 import Toybox.Lang;
@@ -114,9 +115,44 @@ module Pro {
         return null;
     }
 
+    // The line under "Unlock Pro" while there's no code yet, so the wearer (and we) can tell why (2026-12-12:
+    // a fēnix 8 43mm with an iPhone showed no code for days, even after the face restarted). With a code it
+    // says where to enter it.
+    function statusLine() as String {
+        var core = kpay;
+        if (core == null || paymentCode() != null) {
+            return "kzl.io/code";
+        }
+        var store = core.kpayStorage;
+        var response = store[KPayClock.KPAY_LAST_REQUEST_RESPONSE_CODE];
+        if (response instanceof Number && response != 200) {
+            // Negative codes are the watch's own: no phone, or the phone app didn't pass the request on
+            return response < 0 ? "Connect phone (" + response + ")" : "Error " + response;
+        }
+        var last = Background.getLastTemporalEventTime();
+        if (last == null || Time.now().value() - last.value() > 10 * 60) {
+            return "No check yet";
+        }
+        var status = Storage.getValue(LAST_STATUS_KEY);
+        if (status instanceof String && status.equals("trial") && buying(core)) {
+            return "Still in trial";
+        }
+        return "Checking...";
+    }
+
+    // KiezelPay's last answer ("trial", "unlicensed", "licensed"), for statusLine
+    const LAST_STATUS_KEY = "pro_last_status";
+
     function onBackgroundData(data as Dictionary) as Void {
         var core = kpay;
         if (core != null) {
+            var event = data["kpay_event"];
+            if (event instanceof Dictionary) {
+                var status = event["status"];
+                if (status instanceof String) {
+                    Storage.setValue(LAST_STATUS_KEY, status);
+                }
+            }
             core.onBackgroundData(data);
         }
     }
